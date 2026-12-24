@@ -2935,7 +2935,25 @@ select public.seed_menu($menu${
  ]
 }$menu$::jsonb);
 
+-- ===== Комбота =====
+
+-- Примерни комбота: имената и цените са измислени. Сменят се от Админ > Продукти.
+with category as (
+  insert into public.categories (name, sort_order)
+  select 'Комбота', coalesce(min(sort_order), 1) - 1 from public.categories returning id
+)
+insert into public.products (category_id, name, description, kitchen_part, bar_part, image_path,
+  price_cents, contains_alcohol, sort_order, station, combo, review_note)
+select category.id, d.*, 'both', true, 'Примерно комбо: името и цената са измислени.'
+from category, (values
+  ('Комбо Пържола и бира', 'Сочна пържола с хрупкави картофи и студена наливна бира.', 'Пържола с картофи и сос', 'Наливна бира 500 мл', 'c0b00000-0000-4000-8000-000000000001.webp', 1290, true, 1),
+  ('Комбо Клуб сандвич', 'Клуб сандвич и домашна лимонада.', 'Клуб сандвич', 'Домашна лимонада', 'c0b00000-0000-4000-8000-000000000002.webp', 890, false, 2),
+  ('Комбо Салата и вино', 'Свежа салата с прошуто и чаша бяло вино.', 'Салата с прошуто', 'Чаша бяло вино', 'c0b00000-0000-4000-8000-000000000003.webp', 1090, true, 3),
+  ('Комбо Картофи и коктейл', 'Картофи със сос и освежаващ коктейл.', 'Картофи със сос', 'Коктейл по избор на бармана', 'c0b00000-0000-4000-8000-000000000004.webp', 1190, true, 4),
+  ('Комбо Сладко и кафе', 'Парче торта и капучино.', 'Торта парче', 'Капучино', 'c0b00000-0000-4000-8000-000000000005.webp', 690, false, 5)
+) as d;
+
 commit;
 
--- Очакван резултат: 104 продукта, 10 маси.
+-- Очакван резултат: 109 продукта (5 от тях примерни комбота), 10 маси.
 select (select count(*) from public.products) as products, (select count(*) from public.venue_tables) as tables;

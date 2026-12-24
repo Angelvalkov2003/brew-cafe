@@ -6,9 +6,9 @@
 
 1. Направи нов проект в [supabase.com](https://supabase.com/dashboard), регион в Европа (Frankfurt).
 2. Отвори **SQL Editor > New query**, постави целия файл [`supabase/setup.sql`](../supabase/setup.sql) и натисни **Run**.
-3. Накрая трябва да излезе `products: 104` и `tables: 10`.
+3. Накрая трябва да излезе `products: 109` и `tables: 10`.
 
-Файлът прави всичко: таблици, функции, права, място за снимките, менюто и масите. Пуска се само веднъж. Ако даде грешка или го пуснеш пак, не променя нищо. `npm run db:seed` вече не е нужен.
+Файлът прави всичко: таблици, функции, права, менюто, примерните комбота и масите. Пуска се само веднъж. Ако даде грешка или го пуснеш пак, не променя нищо. `npm run db:seed` вече не е нужен.
 
 ## 2. Ключове
 
@@ -19,6 +19,7 @@
 | `ADMIN_PASSWORD` | Паролата за админ, кухня и бар. Дълга, поне 12 знака |
 | `SESSION_SECRET` | 64 случайни знака, командата е в `.env.example` |
 | `NEXT_PUBLIC_SUPABASE_URL` | Адресът на проекта, `https://….supabase.co` |
+| `CLOUDINARY_URL` | Cloudinary > Settings > API Keys. Съдържа тайна, само тук и в `.env` |
 | `SUPABASE_SECRET_KEY` | Secret key. Никога не го давай на никого |
 | `SUPABASE_PUBLISHABLE_KEY` | Publishable key, за сигналите на живо |
 | `SITE_URL` | Окончателният адрес на сайта |

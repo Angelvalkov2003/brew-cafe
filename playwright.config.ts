@@ -29,6 +29,7 @@ export default defineConfig({
       LOCAL_DB_DIR: "memory://",
       NEXT_PUBLIC_SUPABASE_URL: "",
       SUPABASE_SECRET_KEY: "",
+      CLOUDINARY_URL: "",
       // Nothing listens there: only live.spec.ts answers, the other tests use the regular checks.
       LOCAL_REALTIME_URL: "http://localhost:3999",
       SUPABASE_PUBLISHABLE_KEY: "e2e-only-key",

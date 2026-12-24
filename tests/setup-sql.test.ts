@@ -24,7 +24,7 @@ test("setup.sql is current, builds a complete database once, and leaves it close
   const db = await PGlite.create("memory://");
   await db.exec(SUPABASE);
   const results = await db.exec(sql);
-  expect(results.at(-1)!.rows).toEqual([{ products: 104, tables: 10 }]);
+  expect(results.at(-1)!.rows).toEqual([{ products: 109, tables: 10 }]);
   expect((await db.query("select id, public from storage.buckets")).rows).toEqual([{ id: "products", public: true }]);
 
   // Supabase opens new tables and functions to visitors by default; ours must not be.
@@ -45,7 +45,7 @@ test("setup.sql is current, builds a complete database once, and leaves it close
 
   await db.exec("set role service_role");
   const { rows } = await db.query<{ m: { products: { id: string; name: string }[] }[] }>("select get_menu() as m");
-  const tea = rows[0].m[0].products.find((p) => p.name === "Чай")!;
+  const tea = rows[0].m.flatMap((c) => c.products).find((p) => p.name === "Чай")!;
   const order = await db.query("select create_order($1::jsonb) as r", [{
     request_id: crypto.randomUUID(), source: "staff", place_type: "bar", customer_name: "Ани",
     items: [{ product_id: tea.id, option_id: null, quantity: 1, note: null }],
@@ -56,7 +56,7 @@ test("setup.sql is current, builds a complete database once, and leaves it close
   await db.exec("reset role");
   await expect(db.exec(sql)).rejects.toThrow();
   await db.exec("rollback");
-  expect((await db.query("select count(*)::int as n from products")).rows).toEqual([{ n: 104 }]);
+  expect((await db.query("select count(*)::int as n from products")).rows).toEqual([{ n: 109 }]);
 });
 
 test("add-combos.sql upgrades the database already in use", { timeout: 40_000 }, async () => {

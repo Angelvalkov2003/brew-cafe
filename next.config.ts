@@ -1,12 +1,12 @@
 import type { NextConfig } from "next";
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+// Only the account name reaches the browser, never the key.
+const cloud = process.env.CLOUDINARY_URL ? new URL(process.env.CLOUDINARY_URL).hostname : "";
 
 const nextConfig: NextConfig = {
+  env: { NEXT_PUBLIC_CLOUDINARY_CLOUD: cloud },
   images: {
-    remotePatterns: supabaseUrl
-      ? [new URL("/storage/v1/object/public/products/**", supabaseUrl)]
-      : [],
+    remotePatterns: cloud ? [new URL(`https://res.cloudinary.com/${cloud}/image/upload/brew/**`)] : [],
   },
   headers: async () => [
     {
