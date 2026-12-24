@@ -48,7 +48,8 @@ const cents = z.number().int().min(0).max(1_000_000);
 const optionalText = (max: number) =>
   z.string().trim().max(max).transform((s) => s || null).nullable();
 
-export const productSchema = z.object({
+export const productSchema = z
+  .object({
   id: z.uuid().nullable(),
   version: z.number().int().nullable(),
   category_id: z.uuid(),
@@ -57,7 +58,10 @@ export const productSchema = z.object({
   description: optionalText(400),
   allergens: optionalText(200),
   price_cents: cents,
-  station: stationSchema,
+  station: z.enum(["kitchen", "bar", "both"]),
+  combo: z.boolean(),
+  kitchen_part: optionalText(60),
+  bar_part: optionalText(60),
   image_path: z.string().regex(/^[0-9a-f-]{36}\.webp$/).nullable(),
   promoted: z.boolean(),
   available: z.boolean(),
@@ -75,6 +79,7 @@ export const productSchema = z.object({
       }),
     )
     .max(30),
-});
+  })
+  .refine((p) => p.station !== "both" || (p.kitchen_part && p.bar_part));
 
 export type ProductInput = z.infer<typeof productSchema>;

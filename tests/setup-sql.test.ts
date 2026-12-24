@@ -1,8 +1,8 @@
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import { PGlite } from "@electric-sql/pglite";
 import { expect, test } from "vitest";
 import { openLocalDb } from "@/lib/server/local-db";
-import { buildSetupSql } from "../scripts/build-setup-sql.mjs";
+import { buildCombosSql, buildSetupSql } from "../scripts/build-setup-sql.mjs";
 
 // What a new Supabase project already has.
 const SUPABASE = `
@@ -57,4 +57,23 @@ test("setup.sql is current, builds a complete database once, and leaves it close
   await expect(db.exec(sql)).rejects.toThrow();
   await db.exec("rollback");
   expect((await db.query("select count(*)::int as n from products")).rows).toEqual([{ n: 104 }]);
+});
+
+test("add-combos.sql upgrades the database already in use", { timeout: 40_000 }, async () => {
+  const sql = (await readFile("supabase/add-combos.sql", "utf8")).replace(/\r\n/g, "\n");
+  expect(sql).toBe(buildCombosSql());
+  const db = await PGlite.create("memory://");
+  await db.exec(SUPABASE);
+  for (const file of (await readdir("supabase/migrations")).sort().filter((f) => f < "20261224050000")) {
+    await db.exec(await readFile(`supabase/migrations/${file}`, "utf8"));
+  }
+  await db.query("select seed_menu($1::jsonb)", [await readFile("data/menu.json", "utf8")]);
+  expect((await db.exec(sql)).at(-1)!.rows).toEqual([{ combos: 5 }]);
+  await db.exec("set role service_role");
+  const { rows } = await db.query<{ m: { name: string; products: object[] }[] }>("select get_menu() as m");
+  expect(rows[0].m[0]).toMatchObject({ name: "Комбота", products: [{ name: "Комбо Пържола и бира", combo: true, price_cents: 1290 }, {}, {}, {}, {}] });
+  await db.exec("reset role");
+  await expect(db.exec(sql)).rejects.toThrow();
+  await db.exec("rollback");
+  expect((await db.query("select count(*)::int as n from products where combo")).rows).toEqual([{ n: 5 }]);
 });

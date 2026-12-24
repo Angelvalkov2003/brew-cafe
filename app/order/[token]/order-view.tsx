@@ -67,7 +67,7 @@ export function OrderView({ token, initial }: { token: string; initial: OrderSta
                   {item.option_name && `, ${item.option_name}`}
                   {item.note && <p className="text-base text-muted">{item.note}</p>}
                 </div>
-                <span className="tabular-nums">{formatPrice(item.unit_price_cents * item.quantity)}</span>
+                <span className="tabular-nums">{item.unit_price_cents ? formatPrice(item.unit_price_cents * item.quantity) : "включено"}</span>
               </li>
             ))}
           </ul>

@@ -20,7 +20,7 @@ const FLICK_SPEED = 0.5; // px per ms
 
 const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export function Deck({ products }: { products: MenuProduct[] }) {
+export function Deck({ title, products }: { title: string; products: MenuProduct[] }) {
   // Kept as it was on arrival, so a change in the admin never moves the cards mid-swipe.
   const [deck] = useState(products);
   const [choices, setChoices] = useState<Choice[]>([]);
@@ -120,7 +120,7 @@ export function Deck({ products }: { products: MenuProduct[] }) {
   if (!deck.length) {
     return (
       <main className="mx-auto max-w-md px-4 py-16 text-center">
-        <h1 className="heading text-3xl">TinderFood</h1>
+        <h1 className="heading text-3xl">{title}</h1>
         <p className="mt-2 text-lg">В момента няма избрани предложения.</p>
         <Link href="/menu" className="btn mt-6 w-full">Към менюто</Link>
       </main>
@@ -166,7 +166,7 @@ export function Deck({ products }: { products: MenuProduct[] }) {
 
   return (
     <main className="mx-auto flex min-h-0 w-full max-w-md flex-1 flex-col px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-      <h1 className="sr-only">TinderFood</h1>
+      <h1 className="sr-only">{title}</h1>
       <div className="flex min-h-11 items-center justify-between text-lg">
         <p className="text-muted">{choices.length + 1} от {deck.length}</p>
         {count > 0 && <Link href="/cart" className="py-2 font-semibold underline">Количка ({count})</Link>}

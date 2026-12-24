@@ -26,6 +26,42 @@ export function buildSetupSql() {
   ].join("\n");
 }
 
+const quote = (s) => `'${s.replaceAll("'", "''")}'`;
+
+/** For the database already in use: the combos migration and a few made-up combos. */
+export function buildCombosSql() {
+  const rows = JSON.parse(read("../data/demo-combos.json")).map((c, i) =>
+    `  (${[c.name, c.description, c.kitchen, c.bar, c.image].map(quote).join(", ")}, ${c.price_cents}, ${c.alcohol}, ${i + 1})`);
+  return [
+    "-- BREW: добавя Комбота към базата, която вече работи.",
+    "-- SQL Editor > New query > постави всичко > Run. Пуска се веднъж; при грешка не променя нищо.",
+    "-- Генериран от scripts/build-setup-sql.mjs, не го редактирай на ръка.",
+    "",
+    "begin;",
+    "",
+    read("../supabase/migrations/20261224050000_combos.sql").trim(),
+    "",
+    "-- Примерни комбота: имената и цените са измислени. Сменят се от Админ > Продукти.",
+    "with category as (",
+    "  insert into public.categories (name, sort_order)",
+    "  select 'Комбота', coalesce(min(sort_order), 1) - 1 from public.categories returning id",
+    ")",
+    "insert into public.products (category_id, name, description, kitchen_part, bar_part, image_path,",
+    "  price_cents, contains_alcohol, sort_order, station, combo, review_note)",
+    "select category.id, d.*, 'both', true, 'Примерно комбо: името и цената са измислени.'",
+    "from category, (values",
+    rows.join(",\n"),
+    ") as d;",
+    "",
+    "commit;",
+    "",
+    "-- Очакван резултат: 5.",
+    "select count(*) as combos from public.products where combo;",
+    "",
+  ].join("\n");
+}
+
 if (process.argv[1]?.endsWith("build-setup-sql.mjs")) {
   writeFileSync(new URL("../supabase/setup.sql", import.meta.url), buildSetupSql());
+  writeFileSync(new URL("../supabase/add-combos.sql", import.meta.url), buildCombosSql());
 }

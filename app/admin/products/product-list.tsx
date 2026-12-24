@@ -60,7 +60,7 @@ function Row({ product: p }: { product: AdminProduct }) {
       <div className="min-w-52 flex-1">
         <Link href={`/admin/products/${p.id}`} className="text-xl font-bold underline decoration-olive underline-offset-4">{p.name}</Link>
         <p className="text-muted">
-          {[formatPrice(p.price_cents), p.amount, p.station === "bar" ? "бар" : "кухня", !p.visible && "скрит"].filter(Boolean).join(" · ")}
+          {[formatPrice(p.price_cents), p.amount, { kitchen: "кухня", bar: "бар", both: "кухня и бар" }[p.station], p.combo && "комбо", !p.visible && "скрит"].filter(Boolean).join(" · ")}
         </p>
         {p.review_note && <p className="text-[#e0b030]">За проверка: {p.review_note}</p>}
         {p.promoted && !p.image_path && <p className="text-[#e0b030]">Промотиран, но без снимка. Не се показва в TinderFood.</p>}

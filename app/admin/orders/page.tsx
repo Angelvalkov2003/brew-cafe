@@ -86,7 +86,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
                   <li key={item.id} className="text-lg">
                     {item.quantity} × {item.name}
                     {item.option_name && `, ${item.option_name}`}
-                    <span className="text-muted"> · {item.station === "bar" ? "бар" : "кухня"} · {formatPrice(item.unit_price_cents * item.quantity)}</span>
+                    <span className="text-muted"> · {item.station === "bar" ? "бар" : "кухня"} · {item.unit_price_cents ? formatPrice(item.unit_price_cents * item.quantity) : "включено"}</span>
                     {item.note && <span className="block text-[#e0b030]">{item.note}</span>}
                   </li>
                 ))}

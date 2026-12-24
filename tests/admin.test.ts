@@ -156,3 +156,27 @@ test("renaming keeps the current switch, switching keeps the current name", asyn
   await call("save_table($1, 'Ложа', null)", [table.id]);
   expect((await call<object[]>("get_tables()"))[0]).toMatchObject({ name: "Ложа", active: false });
 });
+
+test("a combo has one price, and each screen gets its own part", async () => {
+  const [category] = await adminMenu();
+  const combo = {
+    category_id: category.id, name: "Комбо проба", amount: null, description: null, allergens: null, price_cents: 890,
+    station: "both", kitchen_part: "Клуб сандвич", bar_part: "Лимонада", combo: true, image_path: "c.webp",
+    promoted: false, available: true, visible: true, contains_alcohol: false, sort_order: null, review_note: null, options: [],
+  };
+  await expect(call("save_product($1::jsonb)", [{ ...combo, bar_part: null }])).rejects.toThrow();
+  const { id } = await call<{ id: string }>("save_product($1::jsonb)", [combo]);
+  expect((await publicMenu())[0].products.find((p) => p.id === id)).toMatchObject({ combo: true, price_cents: 890 });
+  const order = { request_id: randomUUID(), source: "customer", place_type: "text", place_label: "комбо", age_confirmed: false,
+    items: [{ product_id: id, option_id: null, quantity: 2, note: "без лук" }] };
+  expect(await call("create_order($1::jsonb)", [{ ...order, expected_total_cents: 890 }])).toMatchObject({ error: "price_changed", total_cents: 1780 });
+  const { token } = await call<{ token: string }>("create_order($1::jsonb)", [{ ...order, expected_total_cents: 1780 }]);
+  const status = await call<{ total_cents: number; parts: object[] }>("get_order_status($1)", [token]);
+  expect(status).toMatchObject({
+    total_cents: 1780,
+    parts: [
+      { station: "kitchen", items: [{ name: "Комбо проба", option_name: "Клуб сандвич", quantity: 2, unit_price_cents: 890, note: "без лук" }] },
+      { station: "bar", items: [{ name: "Комбо проба", option_name: "Лимонада", quantity: 2, unit_price_cents: 0 }] },
+    ],
+  });
+});

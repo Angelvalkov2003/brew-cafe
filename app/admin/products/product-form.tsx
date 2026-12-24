@@ -26,7 +26,10 @@ export function ProductForm(props: {
     description: product?.description ?? "",
     allergens: product?.allergens ?? "",
     price: product ? priceInput(product.price_cents) : "",
-    station: product?.station ?? ("kitchen" as Station),
+    station: product?.station ?? ("kitchen" as Station | "both"),
+    combo: product?.combo ?? false,
+    kitchen_part: product?.kitchen_part ?? "",
+    bar_part: product?.bar_part ?? "",
     image_path: product?.image_path ?? null,
     promoted: product?.promoted ?? false,
     available: product?.available ?? true,
@@ -52,12 +55,12 @@ export function ProductForm(props: {
   const set = (patch: Partial<typeof form>) => setForm((f) => ({ ...f, ...patch }));
   const setOption = (key: number, patch: Partial<OptionRow>) =>
     setOptions((all) => all.map((o) => (o.key === key ? { ...o, ...patch } : o)));
-  const text = (name: "name" | "amount" | "description" | "allergens" | "price" | "sort_order") => ({
+  const text = (name: "name" | "amount" | "description" | "allergens" | "price" | "sort_order" | "kitchen_part" | "bar_part") => ({
     className: "field mt-1",
     value: form[name],
     onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => set({ [name]: e.target.value }),
   });
-  const check = (name: "available" | "visible" | "promoted" | "contains_alcohol", label: string) => (
+  const check = (name: "available" | "visible" | "promoted" | "contains_alcohol" | "combo", label: string) => (
     <label className="flex min-h-12 cursor-pointer items-center gap-3 text-lg">
       <input type="checkbox" className="size-5 accent-olive" checked={form[name]} onChange={(e) => set({ [name]: e.target.checked })} />
       {label}
@@ -123,7 +126,7 @@ export function ProductForm(props: {
         <fieldset>
           <legend className="text-lg font-semibold">Къде се приготвя</legend>
           <div className="mt-1 flex min-h-12 items-center gap-6 text-lg">
-            {([["kitchen", "Кухня"], ["bar", "Бар"]] as const).map(([value, label]) => (
+            {([["kitchen", "Кухня"], ["bar", "Бар"], ["both", "И двете"]] as const).map(([value, label]) => (
               <label key={value} className="flex cursor-pointer items-center gap-2 py-2">
                 <input type="radio" name="station" className="size-5 accent-olive" checked={form.station === value} onChange={() => set({ station: value })} />
                 {label}
@@ -131,6 +134,18 @@ export function ProductForm(props: {
             ))}
           </div>
         </fieldset>
+        {form.station === "both" && (
+          <>
+            <label>
+              <span className="text-lg font-semibold">Какво прави кухнята</span>
+              <input {...text("kitchen_part")} required maxLength={60} placeholder="Клуб сандвич" />
+            </label>
+            <label>
+              <span className="text-lg font-semibold">Какво прави барът</span>
+              <input {...text("bar_part")} required maxLength={60} placeholder="Домашна лимонада" />
+            </label>
+          </>
+        )}
         <label>
           <span className="text-lg font-semibold">Цена в евро</span>
           <input {...text("price")} required inputMode="decimal" placeholder="3,80" />
@@ -209,8 +224,9 @@ export function ProductForm(props: {
         {check("available", "Наличен")}
         {check("visible", "Видим в менюто")}
         {check("promoted", "Промотиран (в TinderFood)")}
+        {check("combo", "Комбо (в страница Комбота)")}
         {check("contains_alcohol", "Съдържа алкохол (18+)")}
-        {form.promoted && !shownPhoto && <p className="text-lg text-[#e0b030] sm:col-span-2">Без снимка няма да се показва в TinderFood.</p>}
+        {(form.promoted || form.combo) && !shownPhoto && <p className="text-lg text-[#e0b030] sm:col-span-2">Без снимка няма да се показва в TinderFood и Комбота.</p>}
       </fieldset>
       <label className="block max-w-60">
         <span className="text-lg font-semibold">Ред в категорията</span>

@@ -174,3 +174,44 @@ test("fits a small phone and a wide screen", async ({ page }) => {
     await page.screenshot({ path: `test-results/shots/tinder-${width}.png` });
   }
 });
+
+test("a combo is added in the admin, swiped into the cart, and split between the screens", async ({ page, browser }) => {
+  await page.goto("/combos");
+  await expect(page.getByText("В момента няма избрани предложения.")).toBeVisible();
+  const staff = await browser.newContext({ viewport: { width: 1180, height: 900 } });
+  const admin = await staff.newPage();
+  await signIn(admin, "/admin/products/new");
+  await admin.waitForLoadState("networkidle");
+  await admin.getByLabel("Име", { exact: true }).fill("Комбо Тест");
+  await admin.getByLabel("И двете").check();
+  await admin.getByLabel("Какво прави кухнята").fill("Пържола");
+  await admin.getByLabel("Какво прави барът").fill("Лимонада");
+  await admin.getByLabel("Цена в евро").fill("12,90");
+  await admin.getByLabel(/Комбо/).check();
+  const buffer = await sharp({ create: { width: 900, height: 1600, channels: 3, background: "#884422" } }).jpeg().toBuffer();
+  await admin.locator("input[type=file]").setInputFiles({ name: "a.jpg", mimeType: "image/jpeg", buffer });
+  await admin.getByRole("button", { name: "Запази" }).click();
+  await expect(admin).toHaveURL(/\/admin\/products$/);
+
+  await page.goto("/");
+  await page.getByRole("banner").getByRole("link", { name: "Комбота" }).click();
+  await expect(title(page)).toHaveText("Комбо Тест");
+  await page.waitForLoadState("networkidle");
+  const src = await page.getByTestId("card").locator("img").getAttribute("src");
+  photos.push(decodeURIComponent(src!).match(/local-images\/([\w-]+\.webp)/)![1]);
+  await swipe(page, [150, 400], [330, 410]);
+  await page.getByRole("link", { name: "Към количката (1)" }).click();
+  await page.waitForLoadState("networkidle");
+  await page.getByLabel("Ще я взема от бара").check();
+  await page.getByLabel("Име за поръчката").fill("Комбо гост");
+  await page.getByRole("button", { name: "Поръчай" }).click();
+  await expect(page.getByRole("heading", { name: "Приехме поръчката" })).toBeVisible();
+  await expect(page.getByRole("main")).toContainText("включено");
+  for (const [path, part, other] of [["/kitchen", "Пържола", "Лимонада"], ["/bar", "Лимонада", "Пържола"]]) {
+    await admin.goto(path);
+    const card = admin.getByRole("listitem").filter({ hasText: "Комбо гост" });
+    await expect(card).toContainText(part);
+    await expect(card).not.toContainText(other);
+  }
+  await staff.close();
+});

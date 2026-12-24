@@ -4,6 +4,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { HeroVideo } from "@/components/home/hero-video";
 import { HomeHeader } from "@/components/home/home-header";
+import { INSTAGRAM } from "@/components/instagram-link";
 import { PausedNotice } from "@/components/paused-notice";
 import { tinderDeck } from "@/lib/deck";
 import { imageUrl } from "@/lib/image-url";
@@ -12,7 +13,9 @@ import { getScannedTable } from "@/lib/server/tables";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-const MAP = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("BREW Bar & Dinner, ул. Воден 1, Пловдив");
+const PLACE = encodeURIComponent("ул. Воден 1, Пловдив, България");
+const MAP = `https://www.google.com/maps/search/?api=1&query=${PLACE}`;
+const MAP_FRAME = `https://www.google.com/maps?q=${PLACE}&z=16&hl=bg&output=embed`;
 
 // For search engines: what this place is and where.
 const venue = JSON.stringify({
@@ -21,7 +24,7 @@ const venue = JSON.stringify({
   name: "BREW Bar & Dinner",
   telephone: "+359898883828",
   address: { "@type": "PostalAddress", streetAddress: "ул. Воден 1", addressLocality: "Пловдив", addressCountry: "BG" },
-  sameAs: ["https://www.instagram.com/brew.cafe26/"],
+  sameAs: [INSTAGRAM],
 });
 
 export default async function Home() {
@@ -97,9 +100,10 @@ export default async function Home() {
             </p>
             <p>
               Последвай ни<br />
-              <a href="https://www.instagram.com/brew.cafe26/" target="_blank" rel="noreferrer" className="inline-block py-2 font-semibold text-olive-light underline">Instagram</a>
+              <a href={INSTAGRAM} target="_blank" rel="noreferrer" className="inline-block py-2 font-semibold text-olive-light underline">Instagram</a>
             </p>
           </address>
+          <iframe src={MAP_FRAME} title="Карта: BREW, ул. Воден 1, Пловдив" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen className="mt-8 h-80 w-full rounded-xl border border-line bg-panel sm:h-96" />
         </div>
       </footer>
     </>

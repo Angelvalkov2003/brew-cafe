@@ -19,6 +19,8 @@ export type MenuProduct = {
   contains_alcohol: boolean;
   image_path: string | null;
   promoted: boolean;
+  /** Missing until the combos migration has been run. */
+  combo?: boolean;
   options: MenuOption[];
 };
 
@@ -76,7 +78,9 @@ export type CreateOrderResult =
 
 export type AdminProduct = MenuProduct & {
   category_id: string;
-  station: Station;
+  station: Station | "both";
+  kitchen_part?: string | null;
+  bar_part?: string | null;
   visible: boolean;
   sort_order: number;
   review_note: string | null;

@@ -133,7 +133,7 @@ export function CartView({ menu, table }: { menu: MenuCategory[]; table: Scanned
                 <input
                   className="field mt-3"
                   aria-label={`Бележка към ${title}`}
-                  placeholder="Бележка, например без лук"
+                  placeholder="Бележка"
                   maxLength={LIMITS.note}
                   value={line.note}
                   onChange={(e) => setNote(line.product_id, line.option_id, e.target.value)}

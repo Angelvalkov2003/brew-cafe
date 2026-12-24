@@ -66,19 +66,49 @@ dialog::backdrop {
       mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
     }
   }
-  /* --p runs from 0 (over the video) to 1 (in the bar); --small is the final scale. */
+  /* Three layers with their own timing: sideways, upwards, and shrinking with a roll.
+     Sideways starts faster than up: the path bends into an arc clear of the links. */
   .home-logo {
     --size: min(72vw, 42svh, 23rem);
+    --time: 950ms;
     position: absolute;
     top: 0;
     left: 0;
     width: var(--size);
-    transform-origin: 0 0;
-    transform: translate(
-        calc((50cqw - var(--size) / 2) * (1 - var(--p, 0)) + 1rem * var(--p, 0)),
-        calc((40svh - var(--size) * 0.43) * (1 - var(--p, 0)) + 4px * var(--p, 0))
-      )
-      scale(calc(1 - (1 - var(--small, 1)) * var(--p, 0)));
+    pointer-events: none;
+    will-change: transform;
+    transform: translateX(calc(50cqw - var(--size) / 2));
+    transition: transform var(--time) cubic-bezier(0.2, 0.75, 0.3, 1);
+
+    & > span {
+      display: block;
+      will-change: transform;
+      transform: translateY(calc(40svh - var(--size) * 0.4323));
+      transition: transform var(--time) cubic-bezier(0.6, 0, 0.2, 1);
+    }
+    & a {
+      display: block;
+      pointer-events: auto;
+      will-change: transform;
+      transform: rotate(0deg) scale(1);
+      transition: transform var(--time) cubic-bezier(0.4, 0, 0.15, 1);
+    }
+  }
+  /* The middle of the small logo sits 1rem + 37px from the side and 36px from the top. */
+  [data-docked="true"] .home-logo {
+    transform: translateX(calc(1rem + 37px - var(--size) / 2));
+
+    & > span {
+      transform: translateY(calc(36px - var(--size) * 0.4323));
+    }
+    & a {
+      transform: rotate(-360deg) scale(var(--small, 0.25));
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .home-logo {
+      --time: 0ms;
+    }
   }
   .btn {
     @apply inline-flex min-h-12 cursor-pointer items-center justify-center rounded-md bg-olive px-5 text-lg font-bold text-ink hover:bg-olive-light disabled:cursor-not-allowed disabled:opacity-50;

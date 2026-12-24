@@ -19,11 +19,33 @@ for (const [name, width, height] of [["small", 320, 568], ["phone", 390, 844], [
     expect(big.y + big.height).toBeLessThanOrEqual(button.y);
     await page.screenshot({ path: `test-results/shots/home-${name}.png` });
 
-    // Half way it must be between the two sizes, not jump.
-    await page.evaluate(() => window.scrollTo({ top: innerHeight * 0.27, behavior: "instant" }));
-    await expect.poll(async () => (await logo(page).boundingBox())!.width).toBeLessThan(big.width * 0.85);
-    expect((await logo(page).boundingBox())!.width).toBeGreaterThan(80);
-    if (name === "phone") await page.screenshot({ path: "test-results/shots/home-half.png" });
+    // One small scroll is enough; the logo then glides all the way by itself.
+    const path = page.evaluate(
+      () =>
+        new Promise<{ widths: number[]; tops: number[] }>((done) => {
+          const el = document.querySelector("h1 a img")!;
+          const widths: number[] = [];
+          const tops: number[] = [];
+          window.scrollTo({ top: innerHeight * 0.12, behavior: "instant" });
+          const begin = performance.now();
+          const step = () => {
+            const box = el.getBoundingClientRect();
+            widths.push(box.width);
+            tops.push(box.top + box.height / 2);
+            if (performance.now() - begin < 1500) requestAnimationFrame(step);
+            else done({ widths, tops });
+          };
+          requestAnimationFrame(step);
+        }),
+    );
+    if (name === "phone") {
+      await page.waitForTimeout(330);
+      await page.screenshot({ path: "test-results/shots/home-half.png" });
+    }
+    const { widths, tops } = await path;
+    expect(Math.round(widths.at(-1)!)).toBe(74);
+    expect(tops.filter((top) => top > 40 && top < tops[0] - 4).length).toBeGreaterThan(5);
+    for (let i = 1; i < tops.length; i++) expect(tops[i]).toBeLessThanOrEqual(tops[i - 1] + 0.5);
 
     await page.evaluate(() => window.scrollTo({ top: innerHeight * 1.2, behavior: "instant" }));
     await expect.poll(async () => Math.round((await logo(page).boundingBox())!.width)).toBe(74);
@@ -64,10 +86,9 @@ test("less motion: a still picture, no video download, no gradual logo", async (
   await page.waitForLoadState("networkidle");
   await expect(page.locator("video")).toHaveCount(0);
   expect(videos).toEqual([]);
-  const width = (await logo(page).boundingBox())!.width;
   await page.evaluate(() => window.scrollTo({ top: innerHeight * 0.2, behavior: "instant" }));
-  await page.waitForTimeout(200);
-  expect((await logo(page).boundingBox())!.width).toBeCloseTo(width, 0);
+  await expect(page.getByRole("banner")).toHaveAttribute("data-docked", "true");
+  expect(Math.round((await logo(page).boundingBox())!.width)).toBe(74);
 });
 
 test("a refused autoplay leaves the picture", async ({ page }) => {
@@ -78,6 +99,19 @@ test("a refused autoplay leaves the picture", async ({ page }) => {
   await page.waitForLoadState("networkidle");
   await expect(page.getByRole("button", { name: /видеото/ })).toHaveCount(0);
   await expect(page.locator("video")).toHaveCSS("opacity", "0");
+});
+
+test("Instagram and the map lead to the venue", async ({ page }) => {
+  for (const path of ["/", "/menu"]) {
+    await page.goto(path);
+    await expect(page.getByRole("banner").getByRole("link", { name: "BREW в Instagram" })).toHaveAttribute("href", "https://www.instagram.com/brew.cafe26/");
+  }
+  await page.goto("/");
+  const map = page.getByTitle(/Карта/);
+  await map.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(5_000);
+  await page.screenshot({ path: "test-results/shots/home-map.png" });
+  expect(await map.getAttribute("src")).toContain("google.com/maps");
 });
 
 test("contacts, category links and what a shared link shows", async ({ page }) => {
