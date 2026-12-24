@@ -1,0 +1,11 @@
+# Source files that must not be published with the site.
+/public/Brew_fast_reel2.mp4
+/public/IMG_8692.jpeg
+/public/logo.PNG
+/media
+/backgrounds
+/tests
+# Never leaves this computer.
+.env*
+/.local-db
+/test-results

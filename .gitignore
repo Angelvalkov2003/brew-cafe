@@ -39,3 +39,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local development
+!.env.example
+/.local-db/
+/public/local-images/
+/test-results/
+
+# Large source files, kept only on this computer
+/media/brew-hero-master.mp4
+/public/Brew_fast_reel2.mp4
+/public/IMG_8692.jpeg

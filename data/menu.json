@@ -1,0 +1,1502 @@
+{
+  "currency": "EUR",
+  "source": "public/IMG_8692.jpeg",
+  "categories": [
+    {
+      "name": "Топли напитки",
+      "sort_order": 1,
+      "products": [
+        {
+          "name": "Кафе еспресо",
+          "amount": null,
+          "price_cents": 150,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 1,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Кафе без кофеин",
+          "amount": null,
+          "price_cents": 150,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 2,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Капучино",
+          "amount": null,
+          "price_cents": 250,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 3,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Чай",
+          "amount": null,
+          "price_cents": 180,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 4,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Горещ шоколад",
+          "amount": null,
+          "price_cents": 250,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 5,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Лате Макиато",
+          "amount": null,
+          "price_cents": 250,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 6,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Матча",
+          "amount": null,
+          "price_cents": 300,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 7,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Нескуик",
+          "amount": null,
+          "price_cents": 200,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 8,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Мляко с Нес",
+          "amount": null,
+          "price_cents": 250,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 9,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Нескафе 3в1",
+          "amount": null,
+          "price_cents": 150,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 10,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Каничка мляко",
+          "amount": null,
+          "price_cents": 50,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 11,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Мед",
+          "amount": null,
+          "price_cents": 50,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 12,
+          "options": [],
+          "review_note": null
+        }
+      ]
+    },
+    {
+      "name": "Безалкохолни напитки",
+      "sort_order": 2,
+      "products": [
+        {
+          "name": "Кока Кола",
+          "amount": "250 мл",
+          "price_cents": 200,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 1,
+          "options": [
+            {
+              "name": "Кока Кола",
+              "price_cents": 200
+            },
+            {
+              "name": "Кока Кола зеро",
+              "price_cents": 200
+            },
+            {
+              "name": "Фанта",
+              "price_cents": 200
+            },
+            {
+              "name": "Спрайт",
+              "price_cents": 200
+            }
+          ],
+          "review_note": null
+        },
+        {
+          "name": "Шепс",
+          "amount": "250 мл",
+          "price_cents": 200,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 2,
+          "options": [
+            {
+              "name": "мандарина",
+              "price_cents": 200
+            },
+            {
+              "name": "тоник",
+              "price_cents": 200
+            },
+            {
+              "name": "розов тоник",
+              "price_cents": 200
+            }
+          ],
+          "review_note": null
+        },
+        {
+          "name": "Газирана вода/Сода",
+          "amount": "250 мл",
+          "price_cents": 160,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 3,
+          "options": [
+            {
+              "name": "газирана вода",
+              "price_cents": 160
+            },
+            {
+              "name": "сода",
+              "price_cents": 160
+            }
+          ],
+          "review_note": null
+        },
+        {
+          "name": "Сок Cappy",
+          "amount": "250 мл",
+          "price_cents": 230,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 4,
+          "options": [],
+          "review_note": "В менюто няма изброени вкусове"
+        },
+        {
+          "name": "Ред Бул",
+          "amount": "250 мл",
+          "price_cents": 320,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 5,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Минерална вода",
+          "amount": "330 мл",
+          "price_cents": 150,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 6,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Минерална вода",
+          "amount": "1 л",
+          "price_cents": 210,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 7,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Фреш",
+          "amount": "300 мл",
+          "price_cents": 350,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 8,
+          "options": [
+            {
+              "name": "портокал",
+              "price_cents": 350
+            },
+            {
+              "name": "грейпфрут",
+              "price_cents": 350
+            },
+            {
+              "name": "цитрус микс",
+              "price_cents": 350
+            }
+          ],
+          "review_note": null
+        },
+        {
+          "name": "Студен чай Fuzetea",
+          "amount": "250 мл",
+          "price_cents": 210,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 9,
+          "options": [],
+          "review_note": "В менюто няма изброени вкусове"
+        },
+        {
+          "name": "Домашна лимонада",
+          "amount": "300 мл",
+          "price_cents": 350,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 10,
+          "options": [
+            {
+              "name": "ягода",
+              "price_cents": 350
+            },
+            {
+              "name": "малина",
+              "price_cents": 350
+            },
+            {
+              "name": "боровинка",
+              "price_cents": 350
+            },
+            {
+              "name": "бъз",
+              "price_cents": 350
+            },
+            {
+              "name": "диня",
+              "price_cents": 350
+            },
+            {
+              "name": "смокиня",
+              "price_cents": 350
+            }
+          ],
+          "review_note": null
+        },
+        {
+          "name": "Цитронада",
+          "amount": "300 мл",
+          "price_cents": 300,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 11,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Фрапе",
+          "amount": "250 мл",
+          "price_cents": 200,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 12,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Айс Лате",
+          "amount": "220 мл",
+          "price_cents": 270,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 13,
+          "options": [],
+          "review_note": null
+        }
+      ]
+    },
+    {
+      "name": "Бира",
+      "sort_order": 3,
+      "products": [
+        {
+          "name": "Карлсберг наливна",
+          "amount": "330 мл",
+          "price_cents": 270,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 1,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Карлсберг наливна",
+          "amount": "500 мл",
+          "price_cents": 330,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 2,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Шуменско наливна",
+          "amount": "330 мл",
+          "price_cents": 180,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 3,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Шуменско наливна",
+          "amount": "500 мл",
+          "price_cents": 220,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 4,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Карлсберг без алкохол",
+          "amount": "330 мл",
+          "price_cents": 280,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 5,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Будвайзер",
+          "amount": "330 мл",
+          "price_cents": 290,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 6,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Туборг",
+          "amount": "330 мл",
+          "price_cents": 230,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 7,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Блан",
+          "amount": "330 мл",
+          "price_cents": 290,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 8,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Корона",
+          "amount": "330 мл",
+          "price_cents": 330,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 9,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Пиринско",
+          "amount": "500 мл",
+          "price_cents": 210,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 10,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Самърсби",
+          "amount": "330 мл",
+          "price_cents": 260,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 11,
+          "options": [],
+          "review_note": null
+        }
+      ]
+    },
+    {
+      "name": "Водка",
+      "sort_order": 4,
+      "products": [
+        {
+          "name": "Аляска",
+          "amount": "50 мл",
+          "price_cents": 200,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 1,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Финландия",
+          "amount": "50 мл",
+          "price_cents": 300,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 2,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Рейка",
+          "amount": "50 мл",
+          "price_cents": 450,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 3,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Грей Гус",
+          "amount": "50 мл",
+          "price_cents": 650,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 4,
+          "options": [],
+          "review_note": null
+        }
+      ]
+    },
+    {
+      "name": "Уиски",
+      "sort_order": 5,
+      "products": [
+        {
+          "name": "Джеймисън",
+          "amount": "50 мл",
+          "price_cents": 300,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 1,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Джим Бийм",
+          "amount": "50 мл",
+          "price_cents": 300,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 2,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Бушмилс",
+          "amount": "50 мл",
+          "price_cents": 300,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 3,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Джони Уолкър - червен етикет",
+          "amount": "50 мл",
+          "price_cents": 300,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 4,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Джак Даниелс",
+          "amount": "50 мл",
+          "price_cents": 420,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 5,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Гленфидич - 12г",
+          "amount": "50 мл",
+          "price_cents": 650,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 6,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Блек Буш",
+          "amount": "50 мл",
+          "price_cents": 450,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 7,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Мейкърс Марк",
+          "amount": "50 мл",
+          "price_cents": 400,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 8,
+          "options": [],
+          "review_note": null
+        }
+      ]
+    },
+    {
+      "name": "Ракия",
+      "sort_order": 6,
+      "products": [
+        {
+          "name": "Аристократ",
+          "amount": "50 мл",
+          "price_cents": 350,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 1,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Бургас 63",
+          "amount": "50 мл",
+          "price_cents": 300,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 2,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Културна",
+          "amount": "50 мл",
+          "price_cents": 600,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 3,
+          "options": [],
+          "review_note": null
+        }
+      ]
+    },
+    {
+      "name": "Джин",
+      "sort_order": 7,
+      "products": [
+        {
+          "name": "Бомбай",
+          "amount": "50 мл",
+          "price_cents": 350,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 1,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Бийфитър",
+          "amount": "50 мл",
+          "price_cents": 350,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 2,
+          "options": [],
+          "review_note": null
+        }
+      ]
+    },
+    {
+      "name": "Ликьори",
+      "sort_order": 8,
+      "products": [
+        {
+          "name": "Мартини Драй",
+          "amount": "50 мл",
+          "price_cents": 350,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 1,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Бейлис",
+          "amount": "50 мл",
+          "price_cents": 300,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 2,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Кампари",
+          "amount": "50 мл",
+          "price_cents": 300,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 3,
+          "options": [],
+          "review_note": null
+        }
+      ]
+    },
+    {
+      "name": "Шотове",
+      "sort_order": 9,
+      "products": [
+        {
+          "name": "Текила",
+          "amount": "25 мл",
+          "price_cents": 250,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 1,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Йегермайстер",
+          "amount": "25 мл",
+          "price_cents": 250,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 2,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Скинос",
+          "amount": "25 мл",
+          "price_cents": 250,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 3,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Афтършок",
+          "amount": "25 мл",
+          "price_cents": 250,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 4,
+          "options": [
+            {
+              "name": "син",
+              "price_cents": 250
+            },
+            {
+              "name": "черен",
+              "price_cents": 250
+            }
+          ],
+          "review_note": null
+        }
+      ]
+    },
+    {
+      "name": "Анасонови напитки",
+      "sort_order": 10,
+      "products": [
+        {
+          "name": "Узо Пломари",
+          "amount": "50 мл",
+          "price_cents": 220,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 1,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Узо Бабадзин",
+          "amount": "50 мл",
+          "price_cents": 200,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 2,
+          "options": [],
+          "review_note": "В менюто е отпечатано \"2,0€\""
+        },
+        {
+          "name": "Перно",
+          "amount": "50 мл",
+          "price_cents": 300,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 3,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Мента",
+          "amount": "50 мл",
+          "price_cents": 500,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 4,
+          "options": [],
+          "review_note": "Необичайно висока цена спрямо категорията, да се потвърди"
+        }
+      ]
+    },
+    {
+      "name": "Коктейли",
+      "sort_order": 11,
+      "products": [
+        {
+          "name": "Аперол Шприц",
+          "amount": "250 мл",
+          "price_cents": 600,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 1,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Аперол Кампари Шприц",
+          "amount": "250 мл",
+          "price_cents": 700,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 2,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Блъди Мери",
+          "amount": "250 мл",
+          "price_cents": 600,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 3,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Водка Мартини",
+          "amount": "130 мл",
+          "price_cents": 600,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 4,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Мохито",
+          "amount": "250 мл",
+          "price_cents": 600,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 5,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Маргарита",
+          "amount": "100 мл",
+          "price_cents": 600,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 6,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Хюго Шприц",
+          "amount": "250 мл",
+          "price_cents": 600,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 7,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Форест джин тоник",
+          "amount": "250 мл",
+          "price_cents": 600,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 8,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Малинов бриз",
+          "amount": "250 мл",
+          "price_cents": 450,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 9,
+          "options": [],
+          "review_note": null
+        }
+      ]
+    },
+    {
+      "name": "Вино",
+      "sort_order": 12,
+      "products": [
+        {
+          "name": "Нелсън Клифс - Совиньон Блан",
+          "amount": "200 мл",
+          "price_cents": 470,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 1,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Търтъл - Совиньон Блан",
+          "amount": "750 мл",
+          "price_cents": 1600,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 2,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Търтъл - Розе",
+          "amount": "750 мл",
+          "price_cents": 1600,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 3,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Бабич - Совиньон Блан",
+          "amount": "750 мл",
+          "price_cents": 3000,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 4,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Ямантиеви - Сира",
+          "amount": "200 мл",
+          "price_cents": 400,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 5,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Мидалидаре - Сира",
+          "amount": "750 мл",
+          "price_cents": 2000,
+          "description": null,
+          "station": "bar",
+          "contains_alcohol": true,
+          "promoted": false,
+          "sort_order": 6,
+          "options": [],
+          "review_note": null
+        }
+      ]
+    },
+    {
+      "name": "Салати",
+      "sort_order": 13,
+      "products": [
+        {
+          "name": "Млечна салата",
+          "amount": "250 г",
+          "price_cents": 400,
+          "description": null,
+          "station": "kitchen",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 1,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Шопска салата",
+          "amount": "400 г",
+          "price_cents": 550,
+          "description": null,
+          "station": "kitchen",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 2,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Овчарска салата",
+          "amount": "450 г",
+          "price_cents": 600,
+          "description": null,
+          "station": "kitchen",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 3,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Салата капрезе",
+          "amount": "350 г",
+          "price_cents": 600,
+          "description": null,
+          "station": "kitchen",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 4,
+          "options": [],
+          "review_note": null
+        }
+      ]
+    },
+    {
+      "name": "Сухи мезета",
+      "sort_order": 14,
+      "products": [
+        {
+          "name": "Луканка",
+          "amount": "100 г",
+          "price_cents": 300,
+          "description": null,
+          "station": "kitchen",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 1,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Телешки суджук",
+          "amount": "100 г",
+          "price_cents": 400,
+          "description": "Директно от производител",
+          "station": "kitchen",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 2,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Кашкавал",
+          "amount": "100 г",
+          "price_cents": 250,
+          "description": null,
+          "station": "kitchen",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 3,
+          "options": [],
+          "review_note": null
+        }
+      ]
+    },
+    {
+      "name": "Стартери / Основни ястия",
+      "sort_order": 15,
+      "products": [
+        {
+          "name": "Принцеса с кашкавал",
+          "amount": null,
+          "price_cents": 250,
+          "description": "Запечен хляб, разтопен кашкавал и аромат на балканска чубрица",
+          "station": "kitchen",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 1,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Принцеса с шунка и кашкавал",
+          "amount": null,
+          "price_cents": 300,
+          "description": "Запечен хляб със сочна шунка, разтопен кашкавал и аромат на балканска чубрица",
+          "station": "kitchen",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 2,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Клуб сандвич",
+          "amount": null,
+          "price_cents": 550,
+          "description": "Шунка, пуешко филе, кашкавал, чедър, свежа маруля, домат, майонеза Хайнц или чедър сос",
+          "station": "kitchen",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 3,
+          "options": [
+            {
+              "name": "майонеза Хайнц",
+              "price_cents": 550
+            },
+            {
+              "name": "чедър сос",
+              "price_cents": 550
+            }
+          ],
+          "review_note": null
+        },
+        {
+          "name": "Тортила хрупкаво пиле",
+          "amount": "300 г",
+          "price_cents": 750,
+          "description": "Хрупкаво пиле, свеж домат и краставица, тънки хрупкави картофки и кремообразна майонеза, завити в топла тортила. По желание с чеснов сос",
+          "station": "kitchen",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 4,
+          "options": [
+            {
+              "name": "без чеснов сос",
+              "price_cents": 750
+            },
+            {
+              "name": "с чеснов сос",
+              "price_cents": 750
+            }
+          ],
+          "review_note": null
+        },
+        {
+          "name": "Картофки",
+          "amount": "300 г",
+          "price_cents": 380,
+          "description": null,
+          "station": "kitchen",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 5,
+          "options": [
+            {
+              "name": "класически френски",
+              "price_cents": 380
+            },
+            {
+              "name": "уеджис",
+              "price_cents": 400
+            },
+            {
+              "name": "уеджис пикантни",
+              "price_cents": 400
+            }
+          ],
+          "review_note": "Менюто дава \"3,80€ / 4,00€\" за три вида; коя цена за кой вид е, е предположение"
+        },
+        {
+          "name": "Панирани пилешки мини филенца",
+          "amount": "300 г",
+          "price_cents": 600,
+          "description": null,
+          "station": "kitchen",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 6,
+          "options": [
+            {
+              "name": "майонеза Хайнц",
+              "price_cents": 600
+            },
+            {
+              "name": "домашен чеснов сос",
+              "price_cents": 600
+            }
+          ],
+          "review_note": null
+        },
+        {
+          "name": "Хрупкави топени сиренца",
+          "amount": "300 г",
+          "price_cents": 550,
+          "description": "Със сладко от боровинки",
+          "station": "kitchen",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 7,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Пилешки сърчица",
+          "amount": "300 г",
+          "price_cents": 600,
+          "description": "С масло, лук и подправки, поръсени с кашкавал",
+          "station": "kitchen",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 8,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Пилешка пържола от бут",
+          "amount": "300 г",
+          "price_cents": 700,
+          "description": "Маринована",
+          "station": "kitchen",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 9,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Свинска вратна пържола",
+          "amount": "300 г",
+          "price_cents": 650,
+          "description": "С масло и билки",
+          "station": "kitchen",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 10,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Свински гърди в масло",
+          "amount": "300 г",
+          "price_cents": 650,
+          "description": "Крехко, сочно свинско месо, запечено в масло с ароматни билки и подправки. Богат вкус. Златиста коричка.",
+          "station": "kitchen",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 11,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Миланска наденица",
+          "amount": "300 г",
+          "price_cents": 650,
+          "description": "Сочна наденица в стил карначе, пълнена с гъби и кашкавал. Хрупкава отвън, сочна отвътре.",
+          "station": "kitchen",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 12,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Кюфте",
+          "amount": "100 г",
+          "price_cents": 240,
+          "description": "Класическо кюфте по селски от подбрано мляно месо.",
+          "station": "kitchen",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 13,
+          "options": [],
+          "review_note": null
+        },
+        {
+          "name": "Ядки",
+          "amount": "100 г",
+          "price_cents": 300,
+          "description": null,
+          "station": "kitchen",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 14,
+          "options": [
+            {
+              "name": "бадеми",
+              "price_cents": 300
+            },
+            {
+              "name": "кашу",
+              "price_cents": 300
+            }
+          ],
+          "review_note": "Неясно дали е избор или микс; може да се приготвя на бара"
+        },
+        {
+          "name": "Маслинки с бадем",
+          "amount": "100 г",
+          "price_cents": 300,
+          "description": null,
+          "station": "kitchen",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 15,
+          "options": [],
+          "review_note": "Може да се приготвя на бара"
+        }
+      ]
+    },
+    {
+      "name": "Нашите десерти",
+      "sort_order": 16,
+      "products": [
+        {
+          "name": "Топка сладолед",
+          "amount": "50 г",
+          "price_cents": 150,
+          "description": null,
+          "station": "kitchen",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 1,
+          "options": [
+            {
+              "name": "страчатела",
+              "price_cents": 150
+            },
+            {
+              "name": "ягода",
+              "price_cents": 150
+            },
+            {
+              "name": "шоколад",
+              "price_cents": 150
+            },
+            {
+              "name": "ванилия",
+              "price_cents": 150
+            }
+          ],
+          "review_note": "Може да се приготвя на бара"
+        },
+        {
+          "name": "Торта парче",
+          "amount": "150 г",
+          "price_cents": 550,
+          "description": "Попитай за наличните видове",
+          "station": "kitchen",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 2,
+          "options": [],
+          "review_note": "Може да се приготвя на бара"
+        },
+        {
+          "name": "Чия пудинг",
+          "amount": "330 г",
+          "price_cents": 370,
+          "description": null,
+          "station": "kitchen",
+          "contains_alcohol": false,
+          "promoted": false,
+          "sort_order": 3,
+          "options": [],
+          "review_note": "Може да се приготвя на бара"
+        }
+      ]
+    }
+  ]
+}

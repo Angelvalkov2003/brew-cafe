@@ -1,26 +1,106 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* A phone held sideways. */
+@custom-variant short (@media (max-height: 500px));
+/* Screens where the upright video would lose too much if it filled the width. */
+@custom-variant wide (@media (min-aspect-ratio: 4/5));
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: #111112;
+  --color-panel: #1b1b1c;
+  --color-line: #38382f;
+  --color-olive: #828f1b;
+  --color-olive-light: #aebb45;
+  --color-paper: #d4d4d2;
+  --color-muted: #a3a39e;
+  --color-danger: #f08a7a;
+  --font-sans: var(--font-sofia);
+  --font-display: var(--font-sofia-condensed);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: dark;
+  /* A sideways swipe must not turn into "back". */
+  overscroll-behavior-x: none;
+  scroll-padding-top: 8rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #111112;
+  color: #d4d4d2;
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* Fixed layer instead of background-attachment, which iOS ignores. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(rgb(17 17 18 / 0.72), rgb(17 17 18 / 0.9)),
+    url("/backgrounds/stone.webp") center / cover;
+}
+
+:focus-visible {
+  outline: 2px solid #aebb45;
+  outline-offset: 2px;
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.7);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .hero-frame {
+    @variant wide {
+      width: calc(100% * 9 / 16);
+      width: min(100%, max(100svh, 22rem) * 9 / 16);
+      margin-inline: auto;
+      mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+    }
+  }
+  /* --p runs from 0 (over the video) to 1 (in the bar); --small is the final scale. */
+  .home-logo {
+    --size: min(72vw, 42svh, 23rem);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--size);
+    transform-origin: 0 0;
+    transform: translate(
+        calc((50cqw - var(--size) / 2) * (1 - var(--p, 0)) + 1rem * var(--p, 0)),
+        calc((40svh - var(--size) * 0.43) * (1 - var(--p, 0)) + 4px * var(--p, 0))
+      )
+      scale(calc(1 - (1 - var(--small, 1)) * var(--p, 0)));
+  }
+  .btn {
+    @apply inline-flex min-h-12 cursor-pointer items-center justify-center rounded-md bg-olive px-5 text-lg font-bold text-ink hover:bg-olive-light disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-quiet {
+    @apply inline-flex min-h-12 cursor-pointer items-center justify-center rounded-md border border-line bg-panel px-5 text-lg font-semibold hover:border-olive disabled:opacity-50;
+  }
+  .field {
+    @apply min-h-12 w-full rounded-md border border-line bg-ink px-3 text-lg placeholder:text-muted;
+  }
+  .heading {
+    @apply font-display font-extrabold uppercase tracking-wide;
+  }
+}
+
+@media print {
+  html,
+  body,
+  .bg-ink {
+    background: white;
+  }
+  body::before {
+    display: none;
+  }
 }
