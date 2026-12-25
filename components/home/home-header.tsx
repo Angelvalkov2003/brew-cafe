@@ -10,7 +10,7 @@ const NAV_LOGO = 74;
 
 /**
  * One logo for the whole page: large over the video, and with the first scroll
- * it rolls into the bar. The movement is a CSS transition (.home-logo), so it
+ * it glides into the bar. The movement is a CSS transition (.home-logo), so it
  * stays smooth however unevenly the page is scrolled, and never stops half way.
  */
 export function HomeHeader({ table, promote }: { table: string | null; promote: boolean }) {
@@ -38,7 +38,8 @@ export function HomeHeader({ table, promote }: { table: string | null; promote: 
   const fade = `transition-opacity duration-500 ${docked ? "opacity-100" : "opacity-0"}`;
   return (
     <header className="fixed inset-x-0 top-0 z-20" data-docked={docked}>
-      <div className={`absolute inset-0 border-b border-line bg-ink/95 ${fade}`} />
+      <div className={`absolute inset-0 bg-ink/95 ${fade}`} />
+      <div className="home-line" />
       <div className="@container relative mx-auto h-18 max-w-3xl">
         <h1 className="home-logo">
           <span>

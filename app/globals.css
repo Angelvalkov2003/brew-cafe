@@ -66,11 +66,11 @@ dialog::backdrop {
       mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
     }
   }
-  /* Three layers with their own timing: sideways, upwards, and shrinking with a roll.
-     Sideways starts faster than up: the path bends into an arc clear of the links. */
+  /* One calm glide with a soft start and a long, soft landing. Sideways runs slightly
+     ahead of up, which bends the path into a gentle curve clear of the links. */
   .home-logo {
     --size: min(72vw, 42svh, 23rem);
-    --time: 950ms;
+    --time: 1050ms;
     position: absolute;
     top: 0;
     left: 0;
@@ -78,20 +78,29 @@ dialog::backdrop {
     pointer-events: none;
     will-change: transform;
     transform: translateX(calc(50cqw - var(--size) / 2));
-    transition: transform var(--time) cubic-bezier(0.2, 0.75, 0.3, 1);
+    transition: transform var(--time) cubic-bezier(0.4, 0.1, 0.1, 1);
 
     & > span {
       display: block;
       will-change: transform;
       transform: translateY(calc(40svh - var(--size) * 0.4323));
-      transition: transform var(--time) cubic-bezier(0.6, 0, 0.2, 1);
+      transition: transform var(--time) cubic-bezier(0.55, 0, 0.1, 1);
     }
     & a {
+      position: relative;
       display: block;
       pointer-events: auto;
       will-change: transform;
-      transform: rotate(0deg) scale(1);
-      transition: transform var(--time) cubic-bezier(0.4, 0, 0.15, 1);
+      transition: transform var(--time) cubic-bezier(0.5, 0, 0.1, 1);
+    }
+    /* Olive light behind the logo, seen for a moment as it lands. */
+    & a::before {
+      content: "";
+      position: absolute;
+      inset: -30%;
+      z-index: -1;
+      background: radial-gradient(closest-side, rgb(174 187 69 / 0.75) 45%, transparent);
+      opacity: 0;
     }
   }
   /* The middle of the small logo sits 1rem + 37px from the side and 36px from the top. */
@@ -102,12 +111,34 @@ dialog::backdrop {
       transform: translateY(calc(36px - var(--size) * 0.4323));
     }
     & a {
-      transform: rotate(-360deg) scale(var(--small, 0.25));
+      transform: scale(var(--small, 0.25));
     }
+    & a::before {
+      animation: logo-land 1s calc(var(--time) * 0.55) ease-in-out;
+    }
+  }
+  @keyframes logo-land { 45% { opacity: 1; } }
+  /* The same olive line as on the loading screen, drawn under the bar from the logo outwards. */
+  .home-line {
+    @apply absolute inset-x-0 bottom-0 h-0.5 bg-olive;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.6s cubic-bezier(0.5, 0, 0.1, 1);
+  }
+  [data-docked="true"] .home-line {
+    transform: none;
+    transition: transform 0.9s 0.35s cubic-bezier(0.5, 0, 0.1, 1);
   }
   @media (prefers-reduced-motion: reduce) {
     .home-logo {
       --time: 0ms;
+
+      & a::before {
+        display: none;
+      }
+    }
+    .home-line, [data-docked="true"] .home-line {
+      transition: none;
     }
   }
   /* Same place and size as the home logo, so over the home page it seems to stay behind. */

@@ -45,7 +45,11 @@ for (const [name, width, height] of [["small", 320, 568], ["phone", 390, 844], [
     const { widths, tops } = await path;
     expect(Math.round(widths.at(-1)!)).toBe(74);
     expect(tops.filter((top) => top > 40 && top < tops[0] - 4).length).toBeGreaterThan(5);
-    for (let i = 1; i < tops.length; i++) expect(tops[i]).toBeLessThanOrEqual(tops[i - 1] + 0.5);
+    for (let i = 1; i < tops.length; i++) {
+      expect(tops[i]).toBeLessThanOrEqual(tops[i - 1] + 0.5);
+      // Always upright and only smaller: a turning logo would have a wider box on the way.
+      expect(widths[i]).toBeLessThanOrEqual(widths[i - 1] + 0.5);
+    }
 
     await page.evaluate(() => window.scrollTo({ top: innerHeight * 1.2, behavior: "instant" }));
     await expect.poll(async () => Math.round((await logo(page).boundingBox())!.width)).toBe(74);
