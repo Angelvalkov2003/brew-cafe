@@ -32,7 +32,8 @@ for (const [name, width, height] of [["small", 320, 568], ["phone", 390, 844], [
             const box = el.getBoundingClientRect();
             widths.push(box.width);
             tops.push(box.top + box.height / 2);
-            if (performance.now() - begin < 1500) requestAnimationFrame(step);
+            const landed = performance.now() - begin > 1500 && widths.at(-1) === widths.at(-4);
+            if (!landed && performance.now() - begin < 8000) requestAnimationFrame(step);
             else done({ widths, tops });
           };
           requestAnimationFrame(step);
@@ -105,6 +106,31 @@ test("a refused autoplay leaves the picture", async ({ page }) => {
   await expect(page.locator("video")).toHaveCSS("opacity", "0");
 });
 
+test("a phone too busy to draw makes the logo wait, never jump", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByTestId("loader")).toHaveCount(0);
+  const tops = await page.evaluate(
+    () =>
+      new Promise<number[]>((done) => {
+        const el = document.querySelector("h1 a img")!;
+        const seen: number[] = [];
+        window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" });
+        let frames = 0;
+        const step = () => {
+          const box = el.getBoundingClientRect();
+          seen.push(box.top + box.height / 2);
+          // Three long freezes on the way.
+          if ([4, 10, 16].includes(++frames)) for (const end = performance.now() + 300; performance.now() < end; );
+          if ((frames > 60 && seen.at(-1) === seen.at(-4)) || frames > 600) done(seen);
+          else requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }),
+  );
+  expect(tops.at(-1)).toBeCloseTo(36, 0);
+  for (let i = 1; i < tops.length; i++) expect(tops[i - 1] - tops[i]).toBeLessThan(40);
+});
+
 test("Instagram and the map lead to the venue", async ({ page }) => {
   for (const path of ["/", "/menu"]) {
     await page.goto(path);
@@ -113,9 +139,9 @@ test("Instagram and the map lead to the venue", async ({ page }) => {
   await page.goto("/");
   const map = page.getByTitle(/Карта/);
   await map.scrollIntoViewIfNeeded();
+  await expect(map).toHaveAttribute("src", /google\.com\/maps/);
   await page.waitForTimeout(5_000);
   await page.screenshot({ path: "test-results/shots/home-map.png" });
-  expect(await map.getAttribute("src")).toContain("google.com/maps");
 });
 
 test("contacts, category links and what a shared link shows", async ({ page }) => {

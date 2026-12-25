@@ -4,6 +4,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { HeroVideo } from "@/components/home/hero-video";
 import { HomeHeader } from "@/components/home/home-header";
+import { VenueMap } from "@/components/home/venue-map";
 import { INSTAGRAM } from "@/components/instagram-link";
 import { PausedNotice } from "@/components/paused-notice";
 import { comboDeck, tinderDeck } from "@/lib/deck";
@@ -103,7 +104,7 @@ export default async function Home() {
               <a href={INSTAGRAM} target="_blank" rel="noreferrer" className="inline-block py-2 font-semibold text-olive-light underline">Instagram</a>
             </p>
           </address>
-          <iframe src={MAP_FRAME} title="Карта: BREW, ул. Воден 1, Пловдив" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen className="mt-8 h-80 w-full rounded-xl border border-line bg-panel sm:h-96" />
+          <VenueMap src={MAP_FRAME} />
         </div>
       </footer>
     </>
