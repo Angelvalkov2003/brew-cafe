@@ -207,6 +207,22 @@ dialog::backdrop {
     to { opacity: 0; transform: translate(6px, calc(var(--size) * -0.75)); }
   }
 
+  /* Sits on the card, so the finger moves together with it. */
+  .swipe-hint {
+    @apply pointer-events-none absolute inset-x-0 top-[30%] flex justify-center;
+    filter: drop-shadow(0 2px 8px rgb(0 0 0 / 0.5));
+    animation: hint-in 0.4s ease-out both;
+  }
+  .swipe-hint-text {
+    @apply pointer-events-none absolute inset-x-0 top-[45%] flex justify-center;
+    animation: hint-in 0.4s ease-out both;
+
+    & span {
+      @apply rounded-full border border-olive bg-ink/90 px-4 py-2 text-lg font-bold whitespace-nowrap;
+    }
+  }
+  @keyframes hint-in { from { opacity: 0; } }
+
   .cart-bar {
     animation: cart-in 0.4s cubic-bezier(0.2, 1.3, 0.4, 1) both;
   }

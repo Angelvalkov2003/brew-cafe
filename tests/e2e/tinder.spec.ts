@@ -19,7 +19,7 @@ const photos: string[] = [];
 test.beforeAll(async ({ browser }) => {
   test.setTimeout(120_000);
   const page = await browser.newPage();
-  await page.goto("/tinder");
+  await page.goto("/combos");
   await expect(page.getByText("В момента няма избрани предложения.")).toBeVisible();
   await signIn(page, "/admin/products");
   for (const [name, background] of PRODUCTS) {
@@ -27,14 +27,14 @@ test.beforeAll(async ({ browser }) => {
     await page.getByRole("link", { name, exact: true }).click();
     const buffer = await sharp({ create: { width: 900, height: 1600, channels: 3, background } }).jpeg().toBuffer();
     await page.locator("input[type=file]").setInputFiles({ name: "a.jpg", mimeType: "image/jpeg", buffer });
-    await page.getByLabel("Промотиран (в TinderFood)").check();
+    await page.getByLabel("Промотиран (показва се в Комбота)").check();
     await page.getByRole("button", { name: "Запази" }).click();
     await expect(page).toHaveURL(/\/admin\/products$/);
   }
   // Promoted without a photo: must stay out of the deck.
   await page.getByLabel("Промотиран: Капучино").check();
   await expect(page.getByText(/Промотиран, но без снимка/).first()).toBeVisible();
-  await page.goto("/tinder");
+  await page.goto("/combos");
   await expect(page.getByText("1 от 5")).toBeVisible();
   await page.goto("/menu");
   for (const src of await page.locator("main li img").evaluateAll((all) => all.map((i) => (i as HTMLImageElement).src))) {
@@ -67,7 +67,7 @@ const cart = (page: Page) =>
 
 test("swiping, choosing an option, undo and the summary", async ({ page }) => {
   await page.goto("/menu");
-  await page.getByRole("link", { name: /TinderFood/ }).click();
+  await page.getByRole("link", { name: /Плъзгай/ }).click();
   await expect(title(page)).toHaveText("Горещ шоколад");
   await page.waitForLoadState("networkidle");
 
@@ -112,14 +112,14 @@ test("small, vertical, edge and hesitant touches decide nothing", async ({ page 
   await page.goto("/");
   await expect(page.getByRole("img", { name: "Аперол Шприц" })).toBeVisible();
   await page.screenshot({ path: "test-results/shots/home-deck.png", fullPage: true });
-  await page.getByRole("link", { name: "Избери с TinderFood" }).click();
+  await page.getByRole("link", { name: "Плъзгай комбота" }).click();
   await expect(title(page)).toHaveText("Горещ шоколад");
   await page.waitForLoadState("networkidle");
   const still = async () => {
     await page.waitForTimeout(500);
     await expect(title(page)).toHaveText("Горещ шоколад");
     expect(await page.getByTestId("card").evaluate((e) => e.style.transform)).toBe("");
-    await expect(page).toHaveURL(/\/tinder$/);
+    await expect(page).toHaveURL(/\/combos$/);
   };
   await swipe(page, [200, 400], [215, 400]);
   await still();
@@ -138,7 +138,7 @@ test("small, vertical, edge and hesitant touches decide nothing", async ({ page 
 });
 
 test("fast double taps, keys, reduced motion and a full cart", async ({ page }) => {
-  await page.goto("/tinder");
+  await page.goto("/combos");
   await expect(title(page)).toHaveText("Горещ шоколад");
   await page.waitForLoadState("networkidle");
   await page.getByRole("button", { name: "Искам" }).evaluate((b: HTMLButtonElement) => { b.click(); b.click(); });
@@ -166,8 +166,50 @@ test("fast double taps, keys, reduced motion and a full cart", async ({ page }) 
   await expect(title(page)).toHaveText("Салата капрезе");
 });
 
-test("fits a small phone and a wide screen", async ({ page }) => {
+test("on arrival the card leans left and right by itself, until it is touched", async ({ page }) => {
+  // The old address still works.
   await page.goto("/tinder");
+  await expect(page).toHaveURL(/\/combos$/);
+  const hint = page.getByText("Плъзни наляво или надясно");
+  await expect(hint).toBeVisible();
+  const leans = await page.evaluate(
+    () =>
+      new Promise<number[]>((done) => {
+        const seen: number[] = [];
+        const step = () => {
+          const card = document.querySelector<HTMLElement>("[data-testid=card]")!;
+          seen.push(new DOMMatrix(card.style.transform || "none").e);
+          if (document.querySelector(".swipe-hint")) requestAnimationFrame(step);
+          else done(seen);
+        };
+        step();
+      }),
+  );
+  expect(Math.min(...leans)).toBeLessThan(-65);
+  expect(Math.max(...leans)).toBeGreaterThan(65);
+  expect(leans.indexOf(Math.min(...leans))).toBeLessThan(leans.indexOf(Math.max(...leans)));
+  for (let i = 1; i < leans.length; i++) expect(Math.abs(leans[i] - leans[i - 1])).toBeLessThan(15);
+  await expect(title(page)).toHaveText("Горещ шоколад");
+  expect(await cart(page)).toEqual([]);
+
+  await page.reload();
+  await expect(page.getByTestId("loader")).toHaveCount(0);
+  await page.waitForTimeout(1_300);
+  await page.screenshot({ path: "test-results/shots/hint-left.png" });
+  await swipe(page, [200, 400], [205, 400]);
+  await expect(hint).toHaveCount(0);
+  await page.waitForTimeout(400);
+  expect(await page.getByTestId("card").evaluate((e) => e.style.transform)).toBe("");
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  await expect(hint).toBeVisible();
+  await page.waitForTimeout(1_500);
+  expect(await page.getByTestId("card").evaluate((e) => e.style.transform)).toBe("");
+});
+
+test("fits a small phone and a wide screen", async ({ page }) => {
+  await page.goto("/combos");
   for (const [width, height] of [[320, 568], [1280, 720]]) {
     await page.setViewportSize({ width, height });
     await expect(page.getByRole("button", { name: "Искам" })).toBeInViewport({ ratio: 1 });
@@ -178,8 +220,6 @@ test("fits a small phone and a wide screen", async ({ page }) => {
 });
 
 test("a combo is added in the admin, swiped into the cart, and split between the screens", async ({ page, browser }) => {
-  await page.goto("/combos");
-  await expect(page.getByText("В момента няма избрани предложения.")).toBeVisible();
   const staff = await browser.newContext({ viewport: { width: 1180, height: 900 } });
   const admin = await staff.newPage();
   await signIn(admin, "/admin/products/new");
@@ -189,7 +229,7 @@ test("a combo is added in the admin, swiped into the cart, and split between the
   await admin.getByLabel("Какво прави кухнята").fill("Пържола");
   await admin.getByLabel("Какво прави барът").fill("Лимонада");
   await admin.getByLabel("Цена в евро").fill("12,90");
-  await admin.getByLabel(/Комбо/).check();
+  await admin.getByLabel("Това е комбо").check();
   const buffer = await sharp({ create: { width: 900, height: 1600, channels: 3, background: "#884422" } }).jpeg().toBuffer();
   await admin.locator("input[type=file]").setInputFiles({ name: "a.jpg", mimeType: "image/jpeg", buffer });
   await admin.getByRole("button", { name: "Запази" }).click();
@@ -202,7 +242,8 @@ test("a combo is added in the admin, swiped into the cart, and split between the
   const src = await page.getByTestId("card").locator("img").getAttribute("src");
   photos.push(decodeURIComponent(src!).match(/local-images\/([\w-]+\.webp)/)![1]);
   await swipe(page, [150, 400], [330, 410]);
-  await page.getByRole("link", { name: "Към количката (1)" }).click();
+  await expect(title(page)).toHaveText("Горещ шоколад");
+  await page.getByRole("link", { name: "Количка (1)" }).click();
   await page.waitForLoadState("networkidle");
   await page.getByLabel("Ще я взема от бара").check();
   await page.getByLabel("Име за поръчката").fill("Комбо гост");

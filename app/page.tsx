@@ -7,7 +7,7 @@ import { HomeHeader } from "@/components/home/home-header";
 import { VenueMap } from "@/components/home/venue-map";
 import { INSTAGRAM } from "@/components/instagram-link";
 import { PausedNotice } from "@/components/paused-notice";
-import { comboDeck, tinderDeck } from "@/lib/deck";
+import { swipeDeck } from "@/lib/deck";
 import { imageUrl } from "@/lib/image-url";
 import { getMenu } from "@/lib/server/menu";
 import { getScannedTable } from "@/lib/server/tables";
@@ -36,19 +36,19 @@ export default async function Home() {
     getScannedTable().catch(() => null),
     PausedNotice().catch(() => null),
   ]);
-  const deck = tinderDeck(menu);
+  const deck = swipeDeck(menu);
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: venue }} />
-      <HomeHeader table={table?.name ?? null} promote={comboDeck(menu).length > 0} />
+      <HomeHeader table={table?.name ?? null} promote={deck.length > 0} />
       <main id="top">
         <section className="relative flex h-svh min-h-88 flex-col justify-end">
           <HeroVideo />
           <div className="relative mx-auto flex w-full max-w-md flex-col gap-3 px-4 pb-20 text-center short:max-w-xl short:flex-row short:flex-wrap short:pb-5">
             {table && <p className="w-full text-xl font-bold">Поръчваш за {table.name}</p>}
             <Link href="/menu" className="btn min-h-14 short:flex-1">Виж менюто и поръчай</Link>
-            {deck.length > 0 && <Link href="/tinder" className="btn-quiet min-h-14 bg-ink/80 short:flex-1">Избери с TinderFood</Link>}
+            {deck.length > 0 && <Link href="/combos" className="btn-quiet min-h-14 bg-ink/80 short:flex-1">Плъзгай комбота</Link>}
           </div>
         </section>
         {notice}
@@ -70,7 +70,7 @@ export default async function Home() {
             <div className="mt-10 sm:mt-0">
               <h2 className="heading text-4xl text-balance">Не знаеш какво ти се яде?</h2>
               <p className="mt-3 text-xl">Плъзни надясно за „искам“ и наляво за следващото. Каквото харесаш, отива в количката.</p>
-              <Link href="/tinder" className="btn mt-6 w-full sm:w-auto">Отвори TinderFood</Link>
+              <Link href="/combos" className="btn mt-6 w-full sm:w-auto">Към комботата</Link>
             </div>
           </section>
         )}

@@ -7,7 +7,7 @@ import { CartIcon } from "@/components/cart-icon";
 import { OptionDialog } from "@/components/option-dialog";
 import { Stepper } from "@/components/stepper";
 import { addToCart, cartCount, priceCart, setQuantity, useCart } from "@/lib/cart";
-import { isSellable, priceFrom, tinderDeck } from "@/lib/deck";
+import { isSellable, priceFrom, swipeDeck } from "@/lib/deck";
 import { CART_TARGET, flyToCart } from "@/lib/fly-to-cart";
 import { formatPrice } from "@/lib/format";
 import { imageUrl } from "@/lib/image-url";
@@ -24,8 +24,8 @@ export function MenuView({ menu }: { menu: MenuCategory[] }) {
       <CategoryNav menu={menu} />
       <main className="mx-auto max-w-3xl px-4 pb-32">
         <h1 className="sr-only">Меню</h1>
-        {tinderDeck(menu).length > 0 && (
-          <Link href="/tinder" className="btn mt-6 w-full">Не знаеш какво да избереш? TinderFood</Link>
+        {swipeDeck(menu).length > 0 && (
+          <Link href="/combos" className="btn mt-6 w-full">Не знаеш какво да избереш? Плъзгай</Link>
         )}
         {menu.length === 0 && <p className="py-16 text-center text-lg">Менюто се подготвя.</p>}
         {menu.map((category) => (

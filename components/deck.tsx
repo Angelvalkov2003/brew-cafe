@@ -20,6 +20,11 @@ const DISTANCE = 90;
 const FLICK_DISTANCE = 30;
 const FLICK_SPEED = 0.5; // px per ms
 
+/** The demonstration on arrival: how far the card leans and how long it takes. */
+const DEMO_LEAN = 72;
+const DEMO_WAIT = 350;
+const DEMO_TIME = 3600;
+
 const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export function Deck({ title, products }: { title: string; products: MenuProduct[] }) {
@@ -28,6 +33,8 @@ export function Deck({ title, products }: { title: string; products: MenuProduct
   const [choices, setChoices] = useState<Choice[]>([]);
   const [choosing, setChoosing] = useState<MenuProduct | null>(null);
   const [full, setFull] = useState(false);
+  const [demo, setDemo] = useState(products.length > 0);
+  const demoFrame = useRef(0);
   const cart = useCart() ?? [];
   const count = cartCount(cart);
   const card = useRef<HTMLElement>(null);
@@ -44,6 +51,37 @@ export function Deck({ title, products }: { title: string; products: MenuProduct
     card.current.style.setProperty("--want", String(Math.min(1, Math.max(0, dx / DISTANCE))));
     card.current.style.setProperty("--skip", String(Math.min(1, Math.max(0, -dx / DISTANCE))));
   }
+
+  /** The first touch, key or button ends the demonstration. */
+  function endDemo() {
+    if (!demo) return;
+    cancelAnimationFrame(demoFrame.current);
+    setDemo(false);
+    springBack();
+  }
+
+  // Leans the first card left and right, with a finger on it, to show that it can be swiped.
+  const showDemo = useEffectEvent((t: number) => {
+    if (reducedMotion()) return;
+    const u = Math.min(1, Math.max(0, (t - DEMO_WAIT) / DEMO_TIME));
+    // Squared, so it also starts, turns and stops softly.
+    move((u < 0.5 ? -1 : 1) * DEMO_LEAN * Math.sin(2 * Math.PI * u) ** 2);
+  });
+  useEffect(() => {
+    if (!demo) return;
+    let last = performance.now();
+    let t = 0;
+    const step = (now: number) => {
+      // Waits for the loading screen, and never skips ahead on a busy phone.
+      if (!document.querySelector(".loader")) t += Math.min(Math.max(now - last, 0), 34);
+      last = now;
+      showDemo(t);
+      if (t < DEMO_WAIT + DEMO_TIME) demoFrame.current = requestAnimationFrame(step);
+      else setDemo(false);
+    };
+    demoFrame.current = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(demoFrame.current);
+  }, [demo]);
 
   function springBack() {
     const from = card.current?.style.transform;
@@ -78,6 +116,7 @@ export function Deck({ title, products }: { title: string; products: MenuProduct
 
   function decide(wanted: boolean) {
     if (!product || leaving.current || choosing) return;
+    endDemo();
     if (wanted && product.options.length) {
       springBack();
       setChoosing(product);
@@ -189,6 +228,7 @@ export function Deck({ title, products }: { title: string; products: MenuProduct
           onPointerDown={(e) => {
             if (!e.isPrimary || e.button !== 0 || leaving.current) return;
             if (e.pointerType === "touch" && (e.clientX < EDGE || e.clientX > window.innerWidth - EDGE)) return;
+            endDemo();
             e.currentTarget.setPointerCapture(e.pointerId);
             drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, lastX: e.clientX, lastT: e.timeStamp, speed: 0 };
           }}
@@ -210,7 +250,15 @@ export function Deck({ title, products }: { title: string; products: MenuProduct
           <Face product={product} />
           <span aria-hidden className="heading absolute top-5 left-5 rounded-md bg-olive px-4 py-1 text-3xl text-ink opacity-(--want,0)">Искам</span>
           <span aria-hidden className="heading absolute top-5 right-5 rounded-md bg-paper px-4 py-1 text-3xl text-ink opacity-(--skip,0)">Следващ</span>
+          {demo && (
+            <div className="swipe-hint">
+              <svg viewBox="0 0 24 24" className="size-14" fill="#d4d4d2" stroke="#111112" strokeWidth="1.3" strokeLinejoin="round" strokeLinecap="round" aria-hidden>
+                <path d="M9 13.5V4.7a1.7 1.7 0 0 1 3.4 0v5.6l5.3 1.1a2.4 2.4 0 0 1 1.9 2.7l-.7 4.6A3.3 3.3 0 0 1 15.6 21.5h-3.3a3.3 3.3 0 0 1-2.6-1.3l-4.3-5.5a1.6 1.6 0 0 1 2.4-2.1z" />
+              </svg>
+            </div>
+          )}
         </article>
+        {demo && <p className="swipe-hint-text"><span>← Плъзни наляво или надясно →</span></p>}
       </div>
       <p role="status" className="sr-only">{product.name}</p>
       {full && (

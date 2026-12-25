@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CombosLink } from "@/components/combos-link";
 import { InstagramLink } from "@/components/instagram-link";
-import { comboDeck } from "@/lib/deck";
+import { swipeDeck } from "@/lib/deck";
 import { getMenu } from "@/lib/server/menu";
 import { getScannedTable } from "@/lib/server/tables";
 
@@ -15,7 +15,7 @@ export async function SiteHeader() {
       </Link>
       {table && <p className="min-w-0 truncate text-lg font-bold text-olive-light">{table.name}</p>}
       <nav className="ml-auto flex shrink-0 items-center gap-4 text-lg font-semibold">
-        <CombosLink promote={comboDeck(menu).length > 0} />
+        <CombosLink promote={swipeDeck(menu).length > 0} />
         <Link href="/menu" className="py-2 hover:text-olive-light">Меню</Link>
         <InstagramLink />
       </nav>

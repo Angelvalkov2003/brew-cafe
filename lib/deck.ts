@@ -10,10 +10,8 @@ export function priceFrom(p: MenuProduct) {
   return { from, varies: prices.some((price) => price !== from) };
 }
 
-/** Combos that can be ordered now and have a photo. */
-export const comboDeck = (menu: MenuCategory[]) =>
-  menu.flatMap((c) => c.products).filter((p) => p.combo && p.image_path && isSellable(p));
-
-/** TinderFood shows promoted products that can be ordered now and have a photo. */
-export const tinderDeck = (menu: MenuCategory[]) =>
-  menu.flatMap((c) => c.products).filter((p) => p.promoted && p.image_path && isSellable(p));
+/** The cards for swiping: combos first, then the promoted products. Only what has a photo and can be ordered now. */
+export function swipeDeck(menu: MenuCategory[]) {
+  const shown = menu.flatMap((c) => c.products).filter((p) => p.image_path && isSellable(p));
+  return [...shown.filter((p) => p.combo), ...shown.filter((p) => !p.combo && p.promoted)];
+}

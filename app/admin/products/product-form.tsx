@@ -187,7 +187,7 @@ export function ProductForm(props: {
             <button type="button" className="cursor-pointer py-2 text-lg text-danger underline" onClick={() => { setPhoto(null); set({ image_path: null }); }}>Махни снимката</button>
           )}
         </div>
-        <p className="mt-2 text-muted">За TinderFood е най-добре вертикална снимка.</p>
+        <p className="mt-2 text-muted">За страницата Комбота е най-добре вертикална снимка.</p>
       </section>
 
       <section>
@@ -223,10 +223,10 @@ export function ProductForm(props: {
         <legend className="text-lg font-semibold">Показване</legend>
         {check("available", "Наличен")}
         {check("visible", "Видим в менюто")}
-        {check("promoted", "Промотиран (в TinderFood)")}
-        {check("combo", "Комбо (в страница Комбота)")}
+        {check("promoted", "Промотиран (показва се в Комбота)")}
+        {check("combo", "Това е комбо")}
         {check("contains_alcohol", "Съдържа алкохол (18+)")}
-        {(form.promoted || form.combo) && !shownPhoto && <p className="text-lg text-[#e0b030] sm:col-span-2">Без снимка няма да се показва в TinderFood и Комбота.</p>}
+        {(form.promoted || form.combo) && !shownPhoto && <p className="text-lg text-[#e0b030] sm:col-span-2">Без снимка няма да се показва в Комбота.</p>}
       </fieldset>
       <label className="block max-w-60">
         <span className="text-lg font-semibold">Ред в категорията</span>

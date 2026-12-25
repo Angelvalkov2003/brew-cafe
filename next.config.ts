@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: cloud ? [new URL(`https://res.cloudinary.com/${cloud}/image/upload/brew/**`)] : [],
   },
+  // TinderFood became part of the combos page.
+  redirects: async () => [{ source: "/tinder", destination: "/combos", permanent: false }],
   headers: async () => [
     {
       source: "/:path*",
