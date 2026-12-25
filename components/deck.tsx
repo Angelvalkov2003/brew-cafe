@@ -3,9 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { CartIcon } from "@/components/cart-icon";
 import { OptionDialog } from "@/components/option-dialog";
 import { addToCart, cartCount, setQuantity, useCart } from "@/lib/cart";
 import { priceFrom } from "@/lib/deck";
+import { CART_TARGET, flyToCart } from "@/lib/fly-to-cart";
 import { formatPrice } from "@/lib/format";
 import { imageUrl } from "@/lib/image-url";
 import type { MenuProduct } from "@/lib/types";
@@ -31,6 +33,7 @@ export function Deck({ title, products }: { title: string; products: MenuProduct
   const card = useRef<HTMLElement>(null);
   const drag = useRef<{ id: number; x: number; y: number; dx: number; lastX: number; lastT: number; speed: number } | null>(null);
   const leaving = useRef(false);
+  const wantButton = useRef<HTMLButtonElement>(null);
 
   const product = deck[choices.length];
   const next = deck[choices.length + 1];
@@ -56,6 +59,7 @@ export function Deck({ title, products }: { title: string; products: MenuProduct
       setFull(true);
       return springBack();
     }
+    if (wanted) flyToCart(wantButton.current);
     leaving.current = true;
     setFull(false);
     move(wanted ? DISTANCE : -DISTANCE);
@@ -169,7 +173,7 @@ export function Deck({ title, products }: { title: string; products: MenuProduct
       <h1 className="sr-only">{title}</h1>
       <div className="flex min-h-11 items-center justify-between text-lg">
         <p className="text-muted">{choices.length + 1} от {deck.length}</p>
-        {count > 0 && <Link href="/cart" className="py-2 font-semibold underline">Количка ({count})</Link>}
+        {count > 0 && <Link href="/cart" className="flex items-center gap-2 rounded-md py-2 font-semibold underline" {...CART_TARGET}><CartIcon />Количка ({count})</Link>}
       </div>
       <div className="relative min-h-0 flex-1">
         {next && (
@@ -215,7 +219,7 @@ export function Deck({ title, products }: { title: string; products: MenuProduct
       <div className="mt-4 grid grid-cols-[1fr_auto_1fr] gap-3">
         <button type="button" className="btn-quiet min-h-14 px-3" onClick={() => decide(false)}>Следващ</button>
         {undoButton}
-        <button type="button" className="btn min-h-14 px-3" onClick={() => decide(true)}>Искам</button>
+        <button ref={wantButton} type="button" className="btn min-h-14 px-3" onClick={() => decide(true)}>Искам</button>
       </div>
       {choosing && (
         <OptionDialog product={choosing} onChoose={(id) => finish(true, id)} onClose={() => setChoosing(null)} />

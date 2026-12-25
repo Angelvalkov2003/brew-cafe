@@ -6,7 +6,7 @@ import { HeroVideo } from "@/components/home/hero-video";
 import { HomeHeader } from "@/components/home/home-header";
 import { INSTAGRAM } from "@/components/instagram-link";
 import { PausedNotice } from "@/components/paused-notice";
-import { tinderDeck } from "@/lib/deck";
+import { comboDeck, tinderDeck } from "@/lib/deck";
 import { imageUrl } from "@/lib/image-url";
 import { getMenu } from "@/lib/server/menu";
 import { getScannedTable } from "@/lib/server/tables";
@@ -40,7 +40,7 @@ export default async function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: venue }} />
-      <HomeHeader table={table?.name ?? null} />
+      <HomeHeader table={table?.name ?? null} promote={comboDeck(menu).length > 0} />
       <main id="top">
         <section className="relative flex h-svh min-h-88 flex-col justify-end">
           <HeroVideo />

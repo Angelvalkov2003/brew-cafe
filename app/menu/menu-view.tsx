@@ -3,10 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { CartIcon } from "@/components/cart-icon";
 import { OptionDialog } from "@/components/option-dialog";
 import { Stepper } from "@/components/stepper";
 import { addToCart, cartCount, priceCart, setQuantity, useCart } from "@/lib/cart";
 import { isSellable, priceFrom, tinderDeck } from "@/lib/deck";
+import { CART_TARGET, flyToCart } from "@/lib/fly-to-cart";
 import { formatPrice } from "@/lib/format";
 import { imageUrl } from "@/lib/image-url";
 import type { MenuCategory, MenuProduct } from "@/lib/types";
@@ -15,7 +17,7 @@ import { LIMITS } from "@/lib/validation";
 export function MenuView({ menu }: { menu: MenuCategory[] }) {
   const cart = useCart() ?? [];
   const count = cartCount(cart);
-  const [choosing, setChoosing] = useState<MenuProduct | null>(null);
+  const [choosing, setChoosing] = useState<{ product: MenuProduct; from: Element } | null>(null);
 
   return (
     <>
@@ -38,18 +40,24 @@ export function MenuView({ menu }: { menu: MenuCategory[] }) {
                   product={product}
                   inCart={cart.filter((l) => l.product_id === product.id).reduce((n, l) => n + l.quantity, 0)}
                   full={count >= LIMITS.perOrder}
-                  onChoose={() => setChoosing(product)}
+                  onChoose={(from) => setChoosing({ product, from })}
                 />
               ))}
             </ul>
           </section>
         ))}
       </main>
-      {choosing && <OptionDialog product={choosing} onChoose={(id) => addToCart(choosing, id)} onClose={() => setChoosing(null)} />}
+      {choosing && (
+        <OptionDialog
+          product={choosing.product}
+          onChoose={(id) => addToCart(choosing.product, id) && flyToCart(choosing.from)}
+          onClose={() => setChoosing(null)}
+        />
+      )}
       {count > 0 && (
-        <div className="fixed inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/90 px-4 pt-6 pb-[max(1rem,env(safe-area-inset-bottom))]">
-          <Link href="/cart" className="btn mx-auto flex w-full max-w-3xl justify-between">
-            <span>Количка ({count})</span>
+        <div className="cart-bar fixed inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/90 px-4 pt-6 pb-[max(1rem,env(safe-area-inset-bottom))]">
+          <Link href="/cart" className="btn mx-auto flex w-full max-w-3xl justify-between" {...CART_TARGET}>
+            <span className="flex items-center gap-3"><CartIcon />Количка ({count})</span>
             <span className="tabular-nums">{formatPrice(priceCart(cart, menu).total)}</span>
           </Link>
         </div>
@@ -103,10 +111,12 @@ function CategoryNav({ menu }: { menu: MenuCategory[] }) {
   );
 }
 
-function ProductRow(props: { product: MenuProduct; inCart: number; full: boolean; onChoose: () => void }) {
+function ProductRow(props: { product: MenuProduct; inCart: number; full: boolean; onChoose: (from: Element) => void }) {
   const { product, inCart, full, onChoose } = props;
   const { from, varies } = priceFrom(product);
   const sellable = isSellable(product);
+  // Stays while the button inside becomes a counter, so the animation has something to hold on to.
+  const control = useRef<HTMLDivElement>(null);
 
   return (
     <li className={`flex items-center gap-4 py-4 ${sellable ? "" : "opacity-60"}`}>
@@ -123,10 +133,11 @@ function ProductRow(props: { product: MenuProduct; inCart: number; full: boolean
           {product.amount && <span className="ml-3 text-muted">{product.amount}</span>}
         </p>
       </div>
+      <div ref={control} className="shrink-0 rounded-md">
       {!sellable ? (
         <span className="font-semibold">Изчерпано</span>
       ) : product.options.length ? (
-        <button type="button" className="btn-quiet shrink-0 px-4" onClick={onChoose} disabled={full} aria-label={`Избери ${product.name}`}>
+        <button type="button" className="btn-quiet shrink-0 px-4" onClick={() => control.current && onChoose(control.current)} disabled={full} aria-label={`Избери ${product.name}`}>
           Избери{inCart > 0 && ` (${inCart})`}
         </button>
       ) : inCart > 0 ? (
@@ -134,13 +145,17 @@ function ProductRow(props: { product: MenuProduct; inCart: number; full: boolean
           label={product.name}
           quantity={inCart}
           max={full || inCart >= LIMITS.perLine}
-          onChange={(q) => setQuantity(product.id, null, q)}
+          onChange={(q) => {
+            setQuantity(product.id, null, q);
+            if (q > inCart) flyToCart(control.current);
+          }}
         />
       ) : (
-        <button type="button" className="btn shrink-0 px-4" onClick={() => addToCart(product, null)} disabled={full} aria-label={`Добави ${product.name}`}>
+        <button type="button" className="btn shrink-0 px-4" onClick={() => addToCart(product, null) && flyToCart(control.current)} disabled={full} aria-label={`Добави ${product.name}`}>
           Добави
         </button>
       )}
+      </div>
     </li>
   );
 }

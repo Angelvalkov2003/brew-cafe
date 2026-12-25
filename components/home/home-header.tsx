@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { CombosLink } from "@/components/combos-link";
 import { InstagramLink } from "@/components/instagram-link";
 
 const NAV_LOGO = 74;
@@ -12,7 +13,7 @@ const NAV_LOGO = 74;
  * it rolls into the bar. The movement is a CSS transition (.home-logo), so it
  * stays smooth however unevenly the page is scrolled, and never stops half way.
  */
-export function HomeHeader({ table }: { table: string | null }) {
+export function HomeHeader({ table, promote }: { table: string | null; promote: boolean }) {
   const [docked, setDocked] = useState(false);
   const logo = useRef<HTMLAnchorElement>(null);
 
@@ -49,7 +50,7 @@ export function HomeHeader({ table }: { table: string | null }) {
         <div className="flex h-full items-center justify-end gap-3 px-4 font-semibold sm:gap-5 sm:text-lg">
           {table && <p className={`mr-auto ml-22 min-w-0 truncate font-bold text-olive-light ${fade}`}>{table}</p>}
           <nav className="relative flex shrink-0 items-center gap-3 sm:gap-5">
-            <Link href="/combos" className="py-2 hover:text-olive-light">Комбота</Link>
+            <CombosLink promote={promote} />
             <Link href="/menu" className="py-2 hover:text-olive-light">Меню</Link>
             <a href="#contacts" className="hidden py-2 min-[380px]:block hover:text-olive-light">Контакти</a>
             <InstagramLink />

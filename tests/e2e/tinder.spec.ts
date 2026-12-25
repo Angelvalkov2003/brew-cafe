@@ -207,6 +207,30 @@ test("a combo is added in the admin, swiped into the cart, and split between the
   await page.getByRole("button", { name: "Поръчай" }).click();
   await expect(page.getByRole("heading", { name: "Приехме поръчката" })).toBeVisible();
   await expect(page.getByRole("main")).toContainText("включено");
+  // A new visit: five seconds in, the glowing link says there are promotions, and only once.
+  const visit = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const guest = await visit.newPage();
+  await guest.goto("/");
+  const hint = guest.getByRole("link", { name: "Виж нашите промоции" });
+  expect(await guest.evaluate(() => performance.now())).toBeLessThan(5_000);
+  await expect(hint).toBeHidden();
+  await expect(hint).toBeVisible();
+  expect(await guest.evaluate(() => performance.now())).toBeGreaterThan(5_000);
+  await guest.waitForTimeout(700);
+  await guest.screenshot({ path: "test-results/shots/promo.png" });
+  for (const width of [320, 1280]) {
+    await guest.setViewportSize({ width, height: 700 });
+    const box = (await hint.locator("..").boundingBox())!;
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(width);
+  }
+  await guest.getByRole("button", { name: "Затвори съобщението" }).click();
+  await expect(hint).toBeHidden();
+  await guest.reload();
+  await guest.waitForTimeout(6_000);
+  await expect(hint).toBeHidden();
+  await visit.close();
+
   for (const [path, part, other] of [["/kitchen", "Пържола", "Лимонада"], ["/bar", "Лимонада", "Пържола"]]) {
     await admin.goto(path);
     const card = admin.getByRole("listitem").filter({ hasText: "Комбо гост" });

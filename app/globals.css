@@ -110,8 +110,156 @@ dialog::backdrop {
       --time: 0ms;
     }
   }
+  /* Same place and size as the home logo, so over the home page it seems to stay behind. */
+  .loader {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background:
+      radial-gradient(circle at 50% 40%, rgb(130 143 27 / 0.22), transparent 60%),
+      linear-gradient(rgb(17 17 18 / 0.35), rgb(17 17 18 / 0.7)),
+      url("/backgrounds/stone.webp") center / cover #111112;
+    --fill: 1.25s;
+
+    &[data-state="first"] {
+      animation: loader-out 0.45s 1.5s ease-in both;
+    }
+    &[data-state="in"] {
+      --fill: 0.8s;
+      animation: loader-in 0.18s ease-out both;
+    }
+    &[data-state="out"] {
+      --fill: 0.8s;
+      animation: loader-out 0.35s ease-in both;
+      pointer-events: none;
+    }
+  }
+  .loader-logo {
+    --size: min(72vw, 42svh, 23rem);
+    position: absolute;
+    top: calc(40svh - var(--size) * 0.4323);
+    left: calc(50% - var(--size) / 2);
+    width: var(--size);
+
+    /* Small bubbles on their way up. */
+    & > i {
+      position: absolute;
+      bottom: 4%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 1.5px solid #aebb45;
+      opacity: 0;
+      animation: loader-bubble 1.1s ease-in infinite;
+    }
+  }
+  /* The window rises while its content sinks by the same amount: the logo stands still and fills up. */
+  .loader-fill {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    animation: loader-rise var(--fill) cubic-bezier(0.45, 0, 0.3, 1) both;
+
+    & > div {
+      animation: loader-sink var(--fill) cubic-bezier(0.45, 0, 0.3, 1) both;
+    }
+  }
+  .loader-level {
+    position: absolute;
+    inset: 0;
+    color: #aebb45;
+    animation: loader-rise var(--fill) cubic-bezier(0.45, 0, 0.3, 1) both, loader-fade 0.25s var(--fill) both;
+
+    & svg {
+      position: absolute;
+      top: -8px;
+      left: 0;
+      width: 100%;
+      height: 16px;
+      overflow: hidden;
+      filter: drop-shadow(0 0 6px rgb(174 187 69 / 0.8));
+    }
+    & path {
+      animation: loader-wave 0.7s linear infinite;
+    }
+  }
+  @keyframes loader-in { from { opacity: 0; } }
+  @keyframes loader-out { to { opacity: 0; visibility: hidden; } }
+  @keyframes loader-fade { to { opacity: 0; } }
+  @keyframes loader-rise { from { transform: translateY(100%); } }
+  @keyframes loader-sink { from { transform: translateY(-100%); } }
+  @keyframes loader-wave { to { transform: translateX(-200px); } }
+  @keyframes loader-bubble {
+    30% { opacity: 0.9; }
+    to { opacity: 0; transform: translate(6px, calc(var(--size) * -0.75)); }
+  }
+
+  .cart-bar {
+    animation: cart-in 0.4s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+  }
+  @keyframes cart-in { from { opacity: 0; transform: translateY(60%); } }
+  .cart-flight {
+    position: fixed;
+    z-index: 40;
+    pointer-events: none;
+
+    & > div {
+      @apply -mt-5 -ml-5 grid size-10 place-items-center rounded-full bg-olive-light font-bold text-ink;
+      box-shadow: 0 0 18px rgb(174 187 69 / 0.7);
+    }
+  }
+
+  .glow {
+    position: relative;
+    isolation: isolate;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0.3rem -0.55rem;
+      z-index: -1;
+      border-radius: 999px;
+      background: rgb(130 143 27 / 0.3);
+      box-shadow: 0 0 16px 3px rgb(174 187 69 / 0.45);
+      animation: glow 1.8s ease-in-out infinite alternate;
+    }
+  }
+  @keyframes glow { from { opacity: 0.35; } }
+  .promo {
+    @apply absolute top-full left-1/2 z-30 mt-3 flex items-center rounded-lg border border-olive bg-panel text-lg font-bold whitespace-nowrap text-paper;
+    box-shadow: 0 0 24px rgb(130 143 27 / 0.45);
+    transform-origin: top;
+    transform: translate(-50%, -0.6rem) scale(0.94);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s, transform 0.5s cubic-bezier(0.2, 1.3, 0.4, 1), visibility 0.4s;
+
+    &[data-open="true"] {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      visibility: visible;
+    }
+    &::before {
+      content: "";
+      @apply absolute -top-[7px] left-1/2 size-3 -translate-x-1/2 rotate-45 border-t border-l border-olive bg-panel;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .loader[data-state="first"] {
+      animation-delay: 0.6s;
+    }
+    .loader-fill, .loader-fill > div, .cart-bar, .glow::before {
+      animation: none;
+    }
+    .loader-level, .loader-logo > i {
+      display: none;
+    }
+    .promo {
+      transform: translate(-50%, 0);
+      transition: none;
+    }
+  }
   .btn {
-    @apply inline-flex min-h-12 cursor-pointer items-center justify-center rounded-md bg-olive px-5 text-lg font-bold text-ink hover:bg-olive-light disabled:cursor-not-allowed disabled:opacity-50;
+    @apply transition-transform active:scale-95 inline-flex min-h-12 cursor-pointer items-center justify-center rounded-md bg-olive px-5 text-lg font-bold text-ink hover:bg-olive-light disabled:cursor-not-allowed disabled:opacity-50;
   }
   .btn-quiet {
     @apply inline-flex min-h-12 cursor-pointer items-center justify-center rounded-md border border-line bg-panel px-5 text-lg font-semibold hover:border-olive disabled:opacity-50;
@@ -130,7 +278,8 @@ dialog::backdrop {
   .bg-ink {
     background: white;
   }
-  body::before {
+  body::before,
+  .loader {
     display: none;
   }
 }

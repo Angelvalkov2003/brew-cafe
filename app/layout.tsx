@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Sofia_Sans, Sofia_Sans_Condensed } from "next/font/google";
+import { PageLoader } from "@/components/page-loader";
 import "./globals.css";
 
 const sofia = Sofia_Sans({ variable: "--font-sofia", subsets: ["latin", "cyrillic"] });
@@ -25,7 +26,10 @@ export const viewport: Viewport = { themeColor: "#111112" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="bg" data-scroll-behavior="smooth" className={`${sofia.variable} ${sofiaCondensed.variable} antialiased`}>
-      <body className="min-h-dvh">{children}</body>
+      <body className="min-h-dvh">
+        <PageLoader />
+        {children}
+      </body>
     </html>
   );
 }
